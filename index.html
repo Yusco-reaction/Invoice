@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--p:#6d28d9;--bg:#f4f1fb;--tx:#1e1b4b;--mu:#6b7280;--bd:#ddd6fe;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--p);color:#fff;padding:14px 20px;font-weight:700;font-size:18px}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:15px;color:var(--p);text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:16px;background:#fff;min-width:0}
+input:focus{outline:2px solid var(--p);border-color:var(--p)}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+.pri{background:var(--p);color:#fff}.sec{background:#ede9fe;color:var(--p)}.del{background:#fee2e2;color:#b91c1c;padding:10px 12px}
+.item,.pay{display:grid;gap:8px;align-items:end;margin-bottom:10px;border:1px solid var(--bd);border-radius:10px;padding:10px;background:#faf8ff}
+.item{grid-template-columns:3fr 80px 120px 110px 44px;border-left:5px solid var(--p)}
+.pay{grid-template-columns:1fr 1fr 1fr 44px}
+.item .amt{padding:10px 0;font-weight:700;text-align:right}
+@media(max-width:700px){
+ .item{grid-template-columns:1fr 1fr}.item>div:first-child{grid-column:1/3}
+ .item .amt{text-align:left}
+ .pay{grid-template-columns:1fr}
+ .del{width:100%}
+ .wrap{padding:10px}.card{padding:12px}
+}
+canvas#sig{display:block;border:1px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;width:100%;max-width:420px;aspect-ratio:3/1}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.bar button{flex:1 1 160px;max-width:300px}
+.upl{display:inline-block;margin:0;padding:11px 16px;border-radius:8px;font-weight:600;color:var(--p);background:#ede9fe;cursor:pointer;font-size:14px}
+#pv{display:none}
+.pvbox{overflow:hidden;border:1px solid var(--bd);border-radius:12px;background:#fff}
+/* Invoice */
+#invoice{width:794px;min-height:1123px;background:#fff;position:relative;font-size:13px;color:#1e1b4b;transform-origin:top left}
+#invoice .top{background:#ede9fe;padding:36px 55px 30px;border-bottom-right-radius:40px;display:flex;justify-content:space-between;min-height:200px}
+#invoice .top .l{color:#6b7280;line-height:1.6;white-space:pre-line}
+#invoice .top img.logo{max-height:60px;max-width:200px;display:block;margin-bottom:10px}
+#invoice .top .r{text-align:right}
+#invoice .top .r b.t{font-size:38px;color:#6d28d9;display:block}
+#invoice .sm{font-size:11px;letter-spacing:.1em;font-weight:700;color:#6d28d9;text-transform:uppercase}
+#invoice .mid{display:flex;justify-content:space-between;padding:30px 55px 10px}
+#invoice .mid .meta td{padding:3px 12px 3px 0;color:#6b7280}#invoice .meta td+td{font-weight:700;color:#1e1b4b}
+#invoice .qr{text-align:center;font-size:10px;color:#9ca3af}
+#invoice .qr div{display:inline-block;padding:4px;border:1px solid #eee;border-radius:8px}
+#invoice table.it{width:calc(100% - 110px);margin:20px 55px 0;border-collapse:collapse}
+#invoice .it th{background:#f3efff;color:#6d28d9;font-size:11px;letter-spacing:.08em;padding:12px 10px;text-align:right;border:1px solid #c4b5fd}
+#invoice .it tbody tr:nth-child(even){background:#faf8ff}
+#invoice .it th:nth-child(2),#invoice .it td:nth-child(2){text-align:left}
+#invoice .it th:first-child,#invoice .it td:first-child{text-align:left;color:#9ca3af;width:30px}
+#invoice .it td{padding:15px 10px;border:1px solid #c4b5fd;text-align:right}
+#invoice .it td:nth-child(2){font-weight:700}#invoice .it td:last-child{font-weight:700}
+#invoice .tot{margin:26px 55px 0 auto;width:340px}
+#invoice .tot .row{display:flex;justify-content:space-between;padding:6px 10px;color:#4b5563}
+#invoice .due{background:#6d28d9;color:#fff;border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px}
+#invoice .due span.n{font-size:24px}
+#invoice .bot{display:flex;justify-content:space-between;padding:34px 55px 90px;align-items:flex-end}
+#invoice .bot td{padding:3px 14px 3px 0;color:#6b7280;vertical-align:top}
+#invoice .sg{width:230px;text-align:center;color:#6b7280;font-size:12px;flex:none}
+#invoice .sg img{max-height:70px;max-width:100%;display:block;margin:0 auto}
+#invoice .sg .ln{border-top:1px solid #1e1b4b;margin-top:6px;padding-top:6px}
+#invoice .foot{position:absolute;bottom:0;left:55px;right:55px;border-top:1px solid #eee;padding:14px 0;display:flex;justify-content:space-between;color:#9ca3af;font-size:11px}
+</style>
+</head>
+<body>
+<header>🧾 Invoice Generator</header>
+<div class="wrap">
+
+<div id="ed">
+<div class="card"><h2>1. Taarifa za Biashara Yako (Muuzaji)</h2>
+<div class="grid">
+<div><label>Jina la biashara *</label><input id="bn" placeholder="Ibn Academy"></div>
+<div><label>Anuani</label><input id="ba" placeholder="Chukwani - Zanzibar"></div>
+<div><label>Simu</label><input id="bp" type="tel" placeholder="0652146418"></div>
+<div><label>Barua pepe</label><input id="be" type="email" placeholder="mfano@gmail.com"></div>
+<div><label>Tovuti</label><input id="bw" placeholder="www.ibnstores.com"></div>
+<div><label>Logo (picha)</label><input type="file" id="lg" accept="image/*"></div>
+</div></div>
+
+<div class="card"><h2>2. Taarifa za Invoice</h2>
+<div class="grid">
+<div><label>Namba ya Invoice *</label><input id="no" placeholder="IBN-2610-0001"></div>
+<div><label>Tarehe ya kutoa</label><input type="date" id="d1"></div>
+<div><label>Tarehe ya mwisho kulipa</label><input type="date" id="d2"></div>
+<div><label>Huduma</label><input id="sv" placeholder="Graphic design"></div>
+<div><label>Sarafu</label><input id="cu" value="TZS"></div>
+</div></div>
+
+<div class="card"><h2>3. Taarifa za Mteja (Bill To)</h2>
+<div class="grid">
+<div><label>Jina la mteja *</label><input id="cn" placeholder="Joha Mkima"></div>
+<div><label>Anuani</label><input id="ca" placeholder="Mbezi - Dar es salaam"></div>
+<div><label>Barua pepe</label><input id="ce" type="email" placeholder="mteja@gmail.com"></div>
+<div><label>Simu</label><input id="cp" type="tel" placeholder="0652146419"></div>
+</div></div>
+
+<div class="card"><h2>4. Bidhaa / Huduma</h2>
+<div id="items"></div>
+<button class="sec" type="button" onclick="addItem()">+ Ongeza kipengele</button>
+<p style="text-align:right;font-weight:700;margin:10px 0 0">Jumla: <span id="sumv">0</span></p>
+</div>
+
+<div class="card"><h2>5. Maelezo ya Malipo</h2>
+<div id="pays"></div>
+<button class="sec" type="button" onclick="addPay()">+ Ongeza njia ya malipo</button>
+<div style="margin-top:14px"><label>Ujumbe wa shukrani</label><input id="th" value="Thank you for your business."></div>
+</div>
+
+<div class="card"><h2>6. Sahihi</h2>
+<label>Chora sahihi hapa chini (kwa kidole au mouse)</label>
+<canvas id="sig" width="840" height="280"></canvas>
+<div class="bar" style="justify-content:flex-start;margin:8px 0 0">
+<button class="sec" type="button" onclick="clearSig()" style="flex:none">Futa sahihi</button>
+<label class="upl">Pakia picha ya sahihi<input type="file" id="sf" accept="image/*" hidden></label>
+</div>
+<div id="sfmsg" style="font-size:12px;color:var(--p);margin-top:6px"></div>
+<div style="margin-top:12px"><label>Jina la muhusika aliyesaini *</label><input id="sn" placeholder="Yusuph Rashidi Seif"></div>
+<div style="margin-top:12px"><label>Maandishi ya chini ya ukurasa (footer)</label><input id="ft" placeholder="Yakiachwa wazi yatajazwa kiotomatiki"></div>
+</div>
+
+<div class="bar"><button class="pri" type="button" onclick="preview()">👁 Preview Invoice</button></div>
+</div>
+
+<div id="pv">
+<div class="bar" style="margin-top:0"><button class="sec" type="button" onclick="back()">← Rudi kuhariri</button><button class="pri" type="button" id="dl" onclick="download()">⬇ Download PDF</button></div>
+<div class="pvbox" id="pvbox"><div id="invoice"></div></div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let logoData='',sigUpload='',drawn=false;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const fdate=v=>{if(!v)return'';const d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+
+// default dates
+$('d1').value=new Date().toISOString().slice(0,10);
+$('d2').value=new Date(Date.now()+6*864e5).toISOString().slice(0,10);
+
+// ---------- items ----------
+function addItem(){
+ const el=document.createElement('div');el.className='item';
+ el.innerHTML=`<div><label class="lb">Kipengele</label><input class="ds" placeholder="Poster"></div>
+ <div><label>Idadi</label><input class="qt" type="number" min="0" inputmode="decimal" value="1"></div>
+ <div><label>Bei ya kimoja</label><input class="up" type="number" min="0" inputmode="decimal" value="0"></div>
+ <div class="amt">0</div>
+ <button class="del" type="button" title="Futa">✕</button>`;
+ el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+ el.querySelector('.del').addEventListener('click',()=>{el.remove();calc()});
+ $('items').appendChild(el);calc();
+}
+function calc(){
+ let s=0;
+ document.querySelectorAll('.item').forEach((e,i)=>{
+  e.querySelector('.lb').textContent='Kipengele '+(i+1)+' - Maelezo';
+  const a=(+e.querySelector('.qt').value||0)*(+e.querySelector('.up').value||0);
+  e.querySelector('.amt').textContent=fmt(a);s+=a;
+ });
+ $('sumv').textContent=fmt(s);
+}
+function rows(){
+ return[...document.querySelectorAll('.item')].map(e=>{
+  const q=+e.querySelector('.qt').value||0,u=+e.querySelector('.up').value||0;
+  return{d:e.querySelector('.ds').value.trim(),q,u,a:q*u};
+ }).filter(r=>r.d||r.a);
+}
+
+// ---------- payments ----------
+function addPay(){
+ const el=document.createElement('div');el.className='pay';
+ el.innerHTML=`<div><label>Njia ya malipo</label><input class="pk" placeholder="Bank / Mtandao wa simu / Lipa"></div>
+ <div><label>Namba</label><input class="pn" placeholder="0152791475200"></div>
+ <div><label>Jina linalotoka</label><input class="pv" placeholder="Yusuph Rashidi Seif"></div>
+ <button class="del" type="button" title="Futa">✕</button>`;
+ el.querySelector('.del').addEventListener('click',()=>el.remove());
+ $('pays').appendChild(el);
+}
+function pays(){
+ return[...document.querySelectorAll('.pay')].map(e=>({k:e.querySelector('.pk').value.trim(),n:e.querySelector('.pn').value.trim(),v:e.querySelector('.pv').value.trim()})).filter(p=>p.k&&(p.n||p.v));
+}
+
+// ---------- files ----------
+function readFile(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+$('lg').addEventListener('change',e=>readFile(e.target.files[0],d=>{logoData=d}));
+$('sf').addEventListener('change',e=>readFile(e.target.files[0],d=>{sigUpload=d;clearCanvas();$('sfmsg').textContent='✓ Picha ya sahihi imepakiwa'}));
+
+// ---------- signature pad ----------
+const cv=$('sig'),cx=cv.getContext('2d');
+cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1e1b4b';
+let dr=false;
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('pointerdown',e=>{
+ e.preventDefault();dr=true;drawn=true;sigUpload='';$('sfmsg').textContent='';
+ const p=pos(e);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+.1,p.y+.1);cx.stroke();cx.beginPath();cx.moveTo(p.x,p.y);
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+});
+cv.addEventListener('pointermove',e=>{
+ if(!dr)return;e.preventDefault();
+ const p=pos(e);cx.lineTo(p.x,p.y);cx.stroke();cx.beginPath();cx.moveTo(p.x,p.y);
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{dr=false}));
+function clearCanvas(){cx.clearRect(0,0,cv.width,cv.height);cx.beginPath();drawn=false}
+function clearSig(){clearCanvas();sigUpload='';$('sfmsg').textContent='';$('sf').value=''}
+
+// ---------- invoice ----------
+function build(){
+ const R=rows(),sum=R.reduce((s,r)=>s+r.a,0),cu=esc($('cu').value||'TZS');
+ const sig=drawn?cv.toDataURL('image/png'):sigUpload;
+ const contact=[$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
+ const foot=$('ft').value||[$('bn').value,contact].filter(Boolean).join(' · ');
+ const line=(k,v)=>v?`<tr><td>${k}</td><td style="font-weight:700;color:#1e1b4b">${esc(v)}</td></tr>`:'';
+ const P=pays();
+ $('invoice').innerHTML=`
+ <div class="top"><div class="l">${logoData?`<img class="logo" src="${logoData}">`:''}<b style="font-size:20px;color:#6d28d9;display:block;margin-bottom:${logoData?14:22}px">${esc($('bn').value)}</b>${esc([$('ba').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join('\n'))}</div>
+ <div class="r"><b class="t">Invoice</b><b>No. ${esc($('no').value)}</b></div></div>
+ <div class="mid"><div><div class="sm">Bill To</div><b style="font-size:17px;display:block;margin:6px 0">${esc($('cn').value)}</b><div style="color:#6b7280;line-height:1.6;white-space:pre-line">${esc([$('ca').value,$('ce').value,$('cp').value].filter(Boolean).join('\n'))}</div></div>
+ <table class="meta">${line('Issue date',fdate($('d1').value))}${line('Due date',fdate($('d2').value))}${line('Service',$('sv').value)}</table>
+ <div class="qr"><div id="qrb"></div><br>Scan to verify</div></div>
+ <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+ ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+ <div class="tot"><div class="row"><span>Subtotal</span><span>${fmt(sum)}</span></div>
+ <div class="due"><span style="font-size:12px;letter-spacing:.05em">TOTAL DUE</span><span><small>${cu}</small> <span class="n">${fmt(sum)}</span></span></div></div>
+ <div class="bot"><div><div class="sm" style="margin-bottom:8px">Payment Details</div>
+ ${P.length?`<table><tr style="font-size:10px;letter-spacing:.08em;text-transform:uppercase"><td style="color:#9ca3af">Method</td><td style="color:#9ca3af">Number</td><td style="color:#9ca3af">Name</td></tr>${P.map(p=>`<tr><td style="font-weight:700;color:#1e1b4b">${esc(p.k)}</td><td style="font-weight:700;color:#1e1b4b">${esc(p.n)}</td><td style="color:#4b5563">${esc(p.v)}</td></tr>`).join('')}</table>`:''}
+ <p style="color:#6b7280;margin-top:18px">${esc($('th').value)}</p></div>
+ <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:70px"></div>'}<div class="ln"><b style="color:#1e1b4b">${esc($('sn').value)}</b></div></div></div>
+ <div class="foot"><span>${esc(foot)}</span><span></span></div>`;
+ try{new QRCode($('qrb'),{text:`Invoice ${$('no').value}\n${$('bn').value}\nMteja: ${$('cn').value}\nTotal: ${$('cu').value||'TZS'} ${fmt(sum)}\nDue: ${$('d2').value}`,width:84,height:84,colorDark:'#1e1b4b'})}catch(_){}
+}
+
+// scale invoice to fit any screen
+function fit(){
+ const box=$('pvbox'),inv=$('invoice');
+ const k=Math.min(1,box.clientWidth/794);
+ inv.style.transform=`scale(${k})`;
+ box.style.height=Math.ceil(inv.offsetHeight*k)+'px';
+}
+addEventListener('resize',()=>{if($('pv').style.display==='block')fit()});
+
+function preview(){
+ if(!$('bn').value.trim()){alert('Andika jina la biashara.');return}
+ if(!$('no').value.trim()||!$('cn').value.trim()){alert('Jaza namba ya invoice na jina la mteja.');return}
+ if(!rows().length){alert('Ongeza angalau kipengele kimoja cha bidhaa/huduma.');return}
+ if(!$('sn').value.trim()){alert('Andika jina la muhusika aliyesaini.');return}
+ build();
+ $('ed').style.display='none';$('pv').style.display='block';
+ fit();scrollTo(0,0);
+}
+function back(){$('pv').style.display='none';$('ed').style.display='block'}
+
+async function download(){
+ const b=$('dl');b.disabled=true;b.textContent='Inatengeneza...';
+ try{
+  const c=await html2canvas($('invoice'),{scale:2,useCORS:true,backgroundColor:'#fff',onclone:d=>{
+   d.getElementById('invoice').style.transform='none';
+   const x=d.getElementById('pvbox');x.style.overflow='visible';x.style.height='auto';x.style.border='0';
+  }});
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF('p','mm','a4');
+  const ph=Math.round(c.width*297/210);let y=0,first=true;
+  while(y<c.height-2){
+   const p=document.createElement('canvas');p.width=c.width;p.height=Math.min(ph,c.height-y);
+   p.getContext('2d').drawImage(c,0,y,c.width,p.height,0,0,c.width,p.height);
+   if(!first)pdf.addPage();first=false;
+   pdf.addImage(p.toDataURL('image/jpeg',.95),'JPEG',0,0,210,p.height*210/c.width);
+   y+=ph;
+  }
+  pdf.save('Invoice-'+($('no').value||'draft')+'.pdf');
+ }catch(e){alert('Imeshindwa kutengeneza PDF. Hakikisha una intaneti kisha jaribu tena.')}
+ b.disabled=false;b.textContent='⬇ Download PDF';fit();
+}
+
+addItem();addPay();
+</script>
+</body>
+</html>
