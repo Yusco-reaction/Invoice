@@ -20,8 +20,13 @@ header{background:linear-gradient(135deg,#0f172a 0%,var(--p) 100%);color:#fff;pa
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;color:#fff;padding:0;text-align:left}
 .brand:hover{transform:none}
 .bico{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.btxt{min-width:0}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:2px 0 0;font-size:11.5px;opacity:.85}
+.hamb{display:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff;width:42px;height:42px;padding:0;border-radius:12px;font-size:24px;flex:none;align-items:center;justify-content:center}
+.lbl-mob{display:none}
+.nav-mhead{display:none}
+.nav-bd{display:none}
 nav.hnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 nav.hnav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 nav.hnav button i{font-size:14px}
@@ -177,12 +182,26 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
  .tgrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 }
 @media(max-width:700px){
- header{padding:11px 12px}
- .hwrap{flex-direction:column;align-items:stretch;gap:10px}
- .brand{width:100%}
- nav.hnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
- nav.hnav button{padding:8px 6px;font-size:11.5px;border-radius:12px;min-height:38px}
- nav.hnav button .ntxt{overflow:hidden;text-overflow:ellipsis}
+ header{padding:10px 14px}
+ .hwrap{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .brand{width:auto;max-width:calc(100% - 54px);flex:1;min-width:0;gap:10px;justify-content:flex-start;text-align:left}
+ .bico{width:38px;height:38px;border-radius:10px;font-size:17px}
+ .brand p{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hamb{display:inline-flex}
+ body.menu-open{overflow:hidden}
+ .nav-bd{display:block;position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:50;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+ .nav-bd.open{opacity:1;visibility:visible;pointer-events:auto}
+ .nav-mhead{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.18)}
+ .nav-mtitle{font-size:15px;font-weight:800;letter-spacing:.02em;color:#fff}
+ nav.hnav button.nav-close{width:38px;height:38px;min-height:38px;padding:0;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:16px;justify-content:center;flex:none}
+ nav.hnav{position:fixed;top:0;right:0;bottom:0;width:min(285px,82vw);max-width:100vw;margin:0;padding:18px 16px 24px;background:linear-gradient(160deg,#0f172a 0%,var(--p) 100%);box-shadow:-12px 0 32px rgba(15,23,42,.38);z-index:60;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:8px;overflow-y:auto;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform .26s cubic-bezier(.22,1,.36,1),visibility .26s ease}
+ nav.hnav.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+ nav.hnav>button{width:100%;justify-content:flex-start;padding:12px 14px;font-size:14px;border-radius:12px;min-height:46px}
+ nav.hnav>button .ntxt{overflow:hidden;text-overflow:ellipsis}
+ nav.hnav>button .badge{margin-left:auto}
+ .mob-hide{display:none!important}
+ .lbl-desk{display:none}
+ .lbl-mob{display:inline}
  .hero{padding:24px 18px;border-radius:18px}.hero h2.big{font-size:26px}.hero p{font-size:14px}
  .tgrid{grid-template-columns:repeat(2,1fr);gap:10px}
  .tcard{padding:10px}.tcard .nm{font-size:13px}.tcard .ds{font-size:11px}
@@ -204,7 +223,7 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
  .scard .samt{text-align:left;min-width:0}
  .scard .sacts{width:100%}
  .scard .sacts button{flex:1 1 auto;min-height:38px}
- .brand h1{font-size:17px}
+ .brand h1{font-size:16.5px}
 }
 @media(max-width:480px){
  .hero h2.big{font-size:23px}
@@ -215,13 +234,13 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 @media(max-width:390px){
  .tgrid{grid-template-columns:1fr}
  .mini{height:126px}
- nav.hnav button{font-size:10.5px;gap:4px;padding:8px 4px}
+ nav.hnav>button{font-size:13.5px}
 }
 
 /* Print */
 @media print{
  body{background:#fff}
- header,.bar,#home,#ed,#saved,#settings,#colors,#tplbar,#toast,footer.appft{display:none!important}
+ header,.nav-bd,.bar,#home,#ed,#saved,#settings,#colors,#tplbar,#toast,footer.appft{display:none!important}
  .wrap{max-width:none;padding:0;margin:0}
  #pv{display:block!important}
  .pvbox{border:0;border-radius:0;box-shadow:none;height:auto!important;overflow:visible!important}
@@ -603,9 +622,17 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 <header><div class="hwrap">
 <button type="button" class="brand" onclick="showView('home')">
 <div class="bico"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-<div><h1>Invoice Generator</h1><p>Tengeneza, hifadhi &amp; pakua ankara za kitaalamu</p></div>
+<div class="btxt"><h1>Invoice Generator</h1><p>Tengeneza, hifadhi &amp; pakua ankara za kitaalamu</p></div>
 </button>
-<nav class="hnav">
+<button type="button" class="hamb" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="hnav" onclick="toggleMenu()">
+<i class="bi bi-list" id="nav-toggle-ico"></i>
+</button>
+<div class="nav-bd" id="nav-bd" onclick="toggleMenu(false)"></div>
+<nav class="hnav" id="hnav" aria-label="Main navigation">
+<div class="nav-mhead">
+<span class="nav-mtitle">Menu</span>
+<button type="button" class="nav-close" aria-label="Close menu" onclick="toggleMenu(false)"><i class="bi bi-x-lg"></i></button>
+</div>
 <button type="button" id="nav-home" class="on" onclick="showView('home')"><i class="bi bi-house-door-fill"></i><span class="ntxt">Home</span></button>
 <button type="button" id="nav-saved" onclick="showView('saved')"><i class="bx bx-bookmark-alt-plus"></i><span class="ntxt">Saved</span><span class="badge" id="navcnt">0</span></button>
 <button type="button" id="nav-settings" onclick="showView('settings')"><i class="bi bi-gear-fill"></i><span class="ntxt">Settings</span></button>
@@ -621,9 +648,9 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 <h2 class="big">Hello! <i class="fa-solid fa-hand"></i> Karibu kutengeneza invoice ya kitaalamu.</h2>
 <p>Chagua template unayoipenda hapa chini, jaza taarifa za biashara na mteja wako, hifadhi invoice ya mteja kwenye kifaa chako, kisha kagua na upakue PDF ya A4 papo hapo.</p>
 <div class="hcta">
-<button class="wbtn" type="button" onclick="document.getElementById('tplsec').scrollIntoView({behavior:'smooth'})"><i class="bi bi-grid-1x2-fill"></i> Chagua Template <i class="bi bi-arrow-down"></i></button>
-<button class="obtn" type="button" onclick="showView('saved')"><i class="bx bx-folder-open"></i> Zilizohifadhiwa (<span id="herocnt">0</span>)</button>
-<button class="obtn" type="button" onclick="showView('settings')"><i class="fa-solid fa-sliders"></i> Settings</button>
+<button class="wbtn" type="button" onclick="document.getElementById('tplsec').scrollIntoView({behavior:'smooth'})"><i class="bi bi-grid-1x2-fill"></i> <span class="lbl-desk">Chagua Template</span><span class="lbl-mob">Select Templates</span> <i class="bi bi-arrow-down"></i></button>
+<button class="obtn mob-hide" type="button" onclick="showView('saved')"><i class="bx bx-folder-open"></i> Zilizohifadhiwa (<span id="herocnt">0</span>)</button>
+<button class="obtn mob-hide" type="button" onclick="showView('settings')"><i class="fa-solid fa-sliders"></i> Settings</button>
 </div>
 <div class="hmeta">
 <span><i class="bi bi-layers-fill"></i> Templates 8 za kisasa</span>
@@ -845,11 +872,25 @@ $('d1').value=new Date().toISOString().slice(0,10);
 $('d2').value=new Date(Date.now()+6*864e5).toISOString().slice(0,10);
 
 // ---------- navigation ----------
+function toggleMenu(force){
+ const nav=$('hnav'),bd=$('nav-bd'),btn=$('nav-toggle'),ico=$('nav-toggle-ico');
+ if(!nav||!btn)return;
+ const open=typeof force==='boolean'?force:!nav.classList.contains('open');
+ nav.classList.toggle('open',open);
+ if(bd)bd.classList.toggle('open',open);
+ document.body.classList.toggle('menu-open',open);
+ btn.setAttribute('aria-expanded',String(open));
+ if(ico)ico.className=open?'bi bi-x-lg':'bi bi-list';
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')toggleMenu(false);
+});
 function showView(v){
  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===v));
  $('nav-home').classList.toggle('on',v==='home');
  $('nav-saved').classList.toggle('on',v==='saved');
  $('nav-settings').classList.toggle('on',v==='settings');
+ toggleMenu(false);
  if(v==='home'){renderRecent();updateSettingsBadge()}
  if(v==='saved')renderSaved();
  if(v==='settings')loadSettingsForm();
@@ -1421,7 +1462,7 @@ function fit(){
  inv.style.transform=`scale(${k})`;
  box.style.height=Math.ceil(inv.offsetHeight*k)+'px';
 }
-addEventListener('resize',()=>{if($('pv').classList.contains('active'))fit()});
+addEventListener('resize',()=>{if($('pv').classList.contains('active'))fit();if(innerWidth>700)toggleMenu(false)});
 
 function preview(){
  if(!$('bn').value.trim()){alert('Andika jina la biashara.');return}
