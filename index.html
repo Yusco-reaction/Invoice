@@ -7,154 +7,1092 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css">
 <style>
-:root{--p:#6d28d9;--bg:#f4f1fb;--tx:#1e1b4b;--mu:#6b7280;--bd:#ddd6fe;--card:#fff}
+:root{--p:#6d28d9;--p2:#4c1d95;--bg:#f5f7fb;--tx:#111827;--mu:#64748b;--bd:#e2e8f0;--card:#fff;--soft:#f8fafc}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:var(--p);color:#fff;padding:14px 20px;font-weight:700;font-size:18px}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 12px;font-size:15px;color:var(--p);text-transform:uppercase;letter-spacing:.05em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
-input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:16px;background:#fff;min-width:0}
-input:focus{outline:2px solid var(--p);border-color:var(--p)}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+header{background:linear-gradient(135deg,#0f172a 0%,var(--p) 100%);color:#fff;padding:12px 18px;box-shadow:0 6px 24px rgba(15,23,42,.15);position:sticky;top:0;z-index:40}
+.hwrap{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;color:#fff;padding:0;text-align:left}
+.brand:hover{transform:none}
+.bico{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand p{margin:2px 0 0;font-size:11.5px;opacity:.85}
+nav.hnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.hnav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+nav.hnav button i{font-size:14px}
+nav.hnav button.on{background:#fff;color:var(--p);border-color:#fff}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:800;background:#ef4444;color:#fff}
+nav.hnav button.on .badge{background:var(--p);color:#fff}
+.wrap{max-width:1120px;width:100%;margin:0 auto;padding:20px 14px 42px;flex:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+h2{margin:0 0 14px;font-size:14px;color:var(--p);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 .num{width:24px;height:24px;border-radius:8px;background:var(--p);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h2 .hico{color:var(--p);font-size:16px;opacity:.9}
+.subh{margin:-8px 0 14px;font-size:13px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mu);margin-bottom:4px;font-weight:600}
+label i{font-size:12.5px;color:var(--p);opacity:.8}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;background:#fff;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 18%,transparent)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;transition:transform .12s,box-shadow .15s,opacity .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
 button:disabled{opacity:.6;cursor:wait}
-.pri{background:var(--p);color:#fff}.sec{background:#ede9fe;color:var(--p)}.del{background:#fee2e2;color:#b91c1c;padding:10px 12px}
-.item,.pay{display:grid;gap:8px;align-items:end;margin-bottom:10px;border:1px solid var(--bd);border-radius:10px;padding:10px;background:#faf8ff}
-.item{grid-template-columns:3fr 80px 120px 110px 44px;border-left:5px solid var(--p)}
-.pay{grid-template-columns:1fr 1fr 1fr 44px}
-.item .amt{padding:10px 0;font-weight:700;text-align:right}
-@media(max-width:700px){
- .item{grid-template-columns:1fr 1fr}.item>div:first-child{grid-column:1/3}
- .item .amt{text-align:left}
- .pay{grid-template-columns:1fr}
- .del{width:100%}
- .wrap{padding:10px}.card{padding:12px}
+.pri{background:var(--p);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--p) 28%,transparent)}
+.sec{background:color-mix(in srgb,var(--p) 10%,#fff);color:var(--p);border:1px solid color-mix(in srgb,var(--p) 22%,transparent)}
+.okbtn{background:#059669;color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.24)}
+.ghost{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.del{background:#fee2e2;color:#b91c1c;padding:10px 12px}
+.view{display:none}
+.view.active{display:block}
+.fmsg{font-size:12px;color:var(--p);margin-top:5px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fmsg:empty{display:none}
+.fmsg .clrlink{background:none;border:0;padding:0;color:#b91c1c;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+.slogo-prev,.sig-prev{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--soft)}
+.slogo-prev img,.sig-prev img{max-height:46px;max-width:140px;display:block;object-fit:contain}
+.sinfo{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--p) 8%,#fff);border:1px solid color-mix(in srgb,var(--p) 20%,transparent);color:var(--tx);font-size:13px;line-height:1.5;margin-bottom:16px}
+.sinfo i{color:var(--p);font-size:18px;flex:none}
+.sstatus{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.sstatus.off{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.inp-ico{position:relative;flex:1;min-width:200px}
+.inp-ico>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:15px;pointer-events:none}
+.inp-ico input{padding-left:36px}
+
+/* Hello Hero */
+.hero{background:linear-gradient(135deg,#0f172a 0%,var(--p) 78%,#7c3aed 100%);color:#fff;border-radius:22px;padding:34px 30px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.16)}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero::after{content:"";position:absolute;right:90px;bottom:-90px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .hi{position:relative;z-index:1;max-width:680px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);font-size:12px;font-weight:700;margin-bottom:14px}
+.hero h2.big{margin:0;font-size:36px;line-height:1.12;color:#fff;text-transform:none;letter-spacing:-.025em;display:block}
+.hero p{margin:12px 0 22px;font-size:15.5px;line-height:1.6;opacity:.92;max-width:600px}
+.hcta{display:flex;gap:10px;flex-wrap:wrap}
+.hcta .wbtn{background:#fff;color:var(--p);padding:12px 20px;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.hcta .obtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);padding:12px 20px}
+.hmeta{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:600;opacity:.92}
+.hmeta span{display:inline-flex;align-items:center;gap:6px}
+.sechd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.sechd h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em;display:inline-flex;align-items:center;gap:8px}
+.sechd p{margin:4px 0 0;font-size:13px;color:var(--mu)}
+
+/* Template Gallery */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:24px}
+.tcard{position:relative;border:1.5px solid var(--bd);border-radius:16px;padding:12px;background:#fff;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%}
+.tcard:hover{transform:translateY(-3px);border-color:var(--tc,var(--p));box-shadow:0 14px 30px rgba(15,23,42,.1)}
+.tcard .tag{position:absolute;top:18px;left:18px;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:10.5px;font-weight:800;z-index:2}
+.tcard .nm{font-weight:800;font-size:14.5px;margin-top:11px;color:var(--tx)}
+.tcard .ds{font-size:12px;font-weight:400;color:var(--mu);margin-top:3px}
+.tcard .sws{display:flex;gap:5px;margin-top:9px}
+.tcard .sws span{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.16)}
+.tcard .use{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--soft);color:var(--tc,var(--p));border:1px solid var(--bd);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,color .15s,border-color .15s}
+.tcard:hover .use{background:var(--tc,var(--p));color:#fff;border-color:var(--tc,var(--p))}
+.mini{height:142px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;overflow:hidden;position:relative;display:flex;flex-direction:column;width:100%}
+.mini i,.mini b{display:block;font-style:normal}
+.ml{height:4px;border-radius:2px;background:#e2e8f0;margin:4px 10px}
+.ml.s{width:46%}.ml.m{width:70%}
+.mtbl{margin:8px 10px 0;height:36px;border-radius:3px;border:1px solid #e5e7eb;background:repeating-linear-gradient(to bottom,#fff,#fff 8px,#f8fafc 8px,#f8fafc 16px)}
+.m1 .mh{height:34px;background:#ede9fe;border-bottom-right-radius:16px;display:flex;justify-content:flex-end;align-items:center;padding:0 10px}.m1 .mh i{width:34px;height:8px;background:#6d28d9;border-radius:2px}
+.m1 .mtbl{border-top:7px solid #ede9fe}.m1 .md{margin:auto 10px 10px auto;width:54px;height:11px;border-radius:3px;background:#6d28d9}
+.m2 .mh{height:36px;background:#232a38;position:relative}.m2 .mh i{position:absolute;left:0;top:0;width:62%;height:5px;background:#7ab51d}.m2 .mh b{position:absolute;right:0;bottom:-5px;width:58%;height:5px;background:#7ab51d}
+.m2 .mtbl{border-top:7px solid #7ab51d}.m2 .mb{margin-top:auto;display:flex;height:6px}.m2 .mb i{flex:1;background:#7ab51d}.m2 .mb b{flex:1.2;background:#232a38}
+.m3 .mh{height:26px;margin:0 10px;border-bottom:1px solid #cbd5e1;display:flex;justify-content:flex-end;align-items:center}.m3 .mh i{width:32px;height:7px;background:#2b2c30}
+.m3 .mx{display:flex;gap:5px;margin:7px 10px 0}.m3 .mx i{flex:1;height:18px;background:#f1f5f9}.m3 .mx b{flex:1;height:18px;background:#2b2c30}
+.m3 .md{margin:auto auto 10px 10px;width:58px;height:17px;background:#2b2c30}
+.m4 .mh{height:14px;margin-top:18px;background:#13233f;position:relative}.m4 .mh i{position:absolute;right:14px;top:0;width:36px;height:14px;background:#fff}
+.m4 .mtbl{border:1px solid #94a3b8;border-top:8px solid #13233f}.m4 .mb{margin:auto 10px 7px;height:3px;background:#13233f}
+.m5 .mh{height:11px;background:#e31e2b;position:relative}.m5 .mh i{position:absolute;left:0;top:0;width:68px;height:30px;background:#262b36;border-bottom-right-radius:24px}
+.m5 .mtbl{margin-top:26px;border-top:7px solid #e31e2b}.m5 .mb{margin-top:auto;display:flex;align-items:flex-end}.m5 .mb i{width:42%;height:7px;background:#e31e2b}.m5 .mb b{flex:1;height:15px;background:#262b36;border-top-left-radius:14px}
+.m6 .mh{height:26px;background:#1c1c1e;position:relative}.m6 .mh i{position:absolute;right:10px;top:0;width:46px;height:36px;background:#d9141a}
+.m6 .mtbl{margin-top:18px;border-top:7px solid #d9141a}.m6 .mb{margin-top:auto;height:13px;background:#efefef;border-top:2px solid #d9141a}
+.m7 .mh{height:24px;display:flex;justify-content:flex-end;align-items:center;padding:0 10px}.m7 .mh i{width:42px;height:7px;background:#1c2537}
+.m7 .mtbl{border-top:7px solid #0e90d9;background:#f3f5f8}.m7 .mb{margin-top:auto;height:12px;background:#1a3a94;position:relative}.m7 .mb i{position:absolute;right:12px;bottom:2px;width:11px;height:13px;background:#0e90d9;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.m8 .mh{height:42px;background:#3f4a8f;position:relative}.m8 .mh i{position:absolute;left:14px;bottom:-6px;width:12px;height:6px;background:#3f4a8f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.m8 .mtbl{margin-top:12px;border-top:7px solid #3f4a8f}.m8 .md{margin:8px 10px 0;width:42px;height:9px;background:#3f4a8f}
+
+/* Editor items & toolbar */
+.edbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;background:#fff;border:1px solid var(--bd);border-radius:14px}
+.edbar .lf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.edbar .rt{display:flex;gap:8px;flex-wrap:wrap}
+.edbar button{padding:9px 13px;font-size:13px}
+.tplpill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--p) 10%,#fff);color:var(--p);font-size:12.5px;font-weight:800;border:1px solid color-mix(in srgb,var(--p) 22%,transparent)}
+.tplpill .dot{width:10px;height:10px;border-radius:50%;background:var(--p)}
+.editnote{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;font-weight:600;margin-bottom:14px}
+.editnote.show{display:flex}
+.editnote button{padding:6px 11px;font-size:12px;background:#fff;color:#065f46;border:1px solid #6ee7b7}
+.item,.pay,.spay{display:grid;gap:8px;align-items:end;margin-bottom:10px;border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--soft)}
+.item{grid-template-columns:3fr 84px 130px 120px 44px;border-left:5px solid var(--p)}
+.pay,.spay{grid-template-columns:1fr 1fr 1fr 44px}
+.item .amt{padding:10px 0;font-weight:800;text-align:right;color:var(--tx)}
+.sumbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)}
+.sumtxt{font-weight:800;font-size:16px}.sumtxt span{color:var(--p)}
+canvas#sig,canvas#s_sig{display:block;border:1.5px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none;width:100%;max-width:440px;aspect-ratio:3/1}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.bar button{flex:1 1 150px;max-width:250px}
+.upl{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:10px 15px;border-radius:10px;font-weight:700;color:var(--p);background:color-mix(in srgb,var(--p) 10%,#fff);border:1px solid color-mix(in srgb,var(--p) 20%,transparent);cursor:pointer;font-size:13.5px}
+
+/* Saved invoices */
+.slist{display:grid;gap:12px}
+.scard{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-left:5px solid var(--tc,var(--p));border-radius:14px;padding:14px 16px;box-shadow:0 3px 12px rgba(15,23,42,.04)}
+.scard .si{flex:1;min-width:220px}
+.scard .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:15px}
+.scard .sno{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#334155}
+.scard .stpl{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--p)) 12%,#fff);color:var(--tc,var(--p))}
+.scard .sm{margin-top:5px;font-size:12.5px;color:var(--mu);line-height:1.5}
+.scard .sr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.scard .samt{font-size:17px;font-weight:800;color:var(--tx);min-width:110px;text-align:right}
+.scard .sacts{display:flex;gap:6px;flex-wrap:wrap}
+.scard .sacts button{padding:7px 11px;font-size:12px}
+.empty{text-align:center;padding:34px 16px;color:var(--mu)}
+.empty .eico{font-size:38px;margin-bottom:8px}
+.empty p{margin:6px 0 16px;font-size:13.5px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.searchrow input{flex:1;min-width:220px}
+
+/* Preview & controls */
+.tstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tchip{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;color:var(--tx);font-size:12.5px;font-weight:700}
+.tchip .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.1)}
+.tchip.active{border-color:var(--p);background:var(--p);color:#fff}
+.pvbox{overflow:hidden;border:1px solid var(--bd);border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(15,23,42,.12);max-width:100%}
+input[type=color]{padding:2px;height:40px;cursor:pointer}
+.presets{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.presets button{width:54px;height:54px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px #cbd5e1,0 2px 6px rgba(0,0,0,.15)}
+#colors summary{cursor:pointer;font-weight:700;color:var(--p);font-size:14px;display:flex;align-items:center;gap:8px;list-style:none}
+#colors summary::-webkit-details-marker{display:none}
+#colors summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--p);border-bottom:2px solid var(--p);transform:rotate(45deg);transition:transform .18s}
+#colors[open] summary::after{transform:rotate(-135deg)}
+
+/* Toast */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px rgba(15,23,42,.28);z-index:100;opacity:0;pointer-events:none;transition:transform .24s ease,opacity .24s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:8px}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 28px}
+
+@media(max-width:1024px){
+ .tgrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 }
-canvas#sig{display:block;border:1px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;width:100%;max-width:420px;aspect-ratio:3/1}
-.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
-.bar button{flex:1 1 160px;max-width:300px}
-.upl{display:inline-block;margin:0;padding:11px 16px;border-radius:8px;font-weight:600;color:var(--p);background:#ede9fe;cursor:pointer;font-size:14px}
-#pv{display:none}
-.pvbox{overflow:hidden;border:1px solid var(--bd);border-radius:12px;background:#fff}
-/* Invoice */
-#invoice{width:794px;min-height:1123px;background:#fff;position:relative;font-size:13px;color:#1e1b4b;transform-origin:top left}
-#invoice .top{background:#ede9fe;padding:36px 55px 30px;border-bottom-right-radius:40px;display:flex;justify-content:space-between;min-height:200px}
-#invoice .top .l{color:#6b7280;line-height:1.6;white-space:pre-line}
-#invoice .top img.logo{max-height:60px;max-width:200px;display:block;margin-bottom:10px}
-#invoice .top .r{text-align:right}
-#invoice .top .r b.t{font-size:38px;color:#6d28d9;display:block}
-#invoice .sm{font-size:11px;letter-spacing:.1em;font-weight:700;color:#6d28d9;text-transform:uppercase}
-#invoice .mid{display:flex;justify-content:space-between;padding:30px 55px 10px}
-#invoice .mid .meta td{padding:3px 12px 3px 0;color:#6b7280}#invoice .meta td+td{font-weight:700;color:#1e1b4b}
-#invoice .qr{text-align:center;font-size:10px;color:#9ca3af}
-#invoice .qr div{display:inline-block;padding:4px;border:1px solid #eee;border-radius:8px}
-#invoice table.it{width:calc(100% - 110px);margin:20px 55px 0;border-collapse:collapse}
-#invoice .it th{background:#f3efff;color:#6d28d9;font-size:11px;letter-spacing:.08em;padding:12px 10px;text-align:right;border:1px solid #c4b5fd}
-#invoice .it tbody tr:nth-child(even){background:#faf8ff}
-#invoice .it th:nth-child(2),#invoice .it td:nth-child(2){text-align:left}
-#invoice .it th:first-child,#invoice .it td:first-child{text-align:left;color:#9ca3af;width:30px}
-#invoice .it td{padding:15px 10px;border:1px solid #c4b5fd;text-align:right}
-#invoice .it td:nth-child(2){font-weight:700}#invoice .it td:last-child{font-weight:700}
-#invoice .tot{margin:26px 55px 0 auto;width:340px}
-#invoice .tot .row{display:flex;justify-content:space-between;padding:6px 10px;color:#4b5563}
-#invoice .due{background:#6d28d9;color:#fff;border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px}
-#invoice .due span.n{font-size:24px}
-#invoice .bot{display:flex;justify-content:space-between;padding:34px 55px 90px;align-items:flex-end}
-#invoice .bot td{padding:3px 14px 3px 0;color:#6b7280;vertical-align:top}
-#invoice .sg{width:230px;text-align:center;color:#6b7280;font-size:12px;flex:none}
-#invoice .sg img{max-height:70px;max-width:100%;display:block;margin:0 auto}
-#invoice .sg .ln{border-top:1px solid #1e1b4b;margin-top:6px;padding-top:6px}
-#invoice .foot{position:absolute;bottom:0;left:55px;right:55px;border-top:1px solid #eee;padding:14px 0;display:flex;justify-content:space-between;color:#9ca3af;font-size:11px}
+@media(max-width:700px){
+ header{padding:11px 12px}
+ .hwrap{flex-direction:column;align-items:stretch;gap:10px}
+ .brand{width:100%}
+ nav.hnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+ nav.hnav button{padding:8px 6px;font-size:11.5px;border-radius:12px;min-height:38px}
+ nav.hnav button .ntxt{overflow:hidden;text-overflow:ellipsis}
+ .hero{padding:24px 18px;border-radius:18px}.hero h2.big{font-size:26px}.hero p{font-size:14px}
+ .tgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .tcard{padding:10px}.tcard .nm{font-size:13px}.tcard .ds{font-size:11px}
+ .mini{height:108px}
+ .edbar{flex-direction:column;align-items:stretch}
+ .edbar .lf,.edbar .rt{width:100%}
+ .edbar .rt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .edbar .rt button:last-child:nth-child(odd){grid-column:1/3}
+ input,select{font-size:16px}
+ .item{grid-template-columns:1fr 1fr}.item>div:first-child{grid-column:1/3}
+ .item .amt{text-align:left;padding:6px 0}
+ .pay,.spay{grid-template-columns:1fr}
+ .del{width:100%;min-height:42px}
+ .wrap{padding:14px 10px 30px}.card{padding:14px;border-radius:14px}
+ .grid{grid-template-columns:1fr}
+ #cgrid{grid-template-columns:repeat(2,1fr)!important}
+ .bar button{flex:1 1 135px;max-width:none;min-height:44px}
+ .scard{padding:13px}.scard .sr{width:100%;justify-content:space-between}
+ .scard .samt{text-align:left;min-width:0}
+ .scard .sacts{width:100%}
+ .scard .sacts button{flex:1 1 auto;min-height:38px}
+ .brand h1{font-size:17px}
+}
+@media(max-width:480px){
+ .hero h2.big{font-size:23px}
+ .hcta{flex-direction:column}.hcta button{width:100%}
+ .hmeta{gap:10px;font-size:11.5px}
+ .presets button{width:46px;height:46px}
+}
+@media(max-width:390px){
+ .tgrid{grid-template-columns:1fr}
+ .mini{height:126px}
+ nav.hnav button{font-size:10.5px;gap:4px;padding:8px 4px}
+}
+
+/* Print */
+@media print{
+ body{background:#fff}
+ header,.bar,#home,#ed,#saved,#settings,#colors,#tplbar,#toast,footer.appft{display:none!important}
+ .wrap{max-width:none;padding:0;margin:0}
+ #pv{display:block!important}
+ .pvbox{border:0;border-radius:0;box-shadow:none;height:auto!important;overflow:visible!important}
+ #invoice{transform:none!important;margin:0 auto}
+}
+
+/* Base Invoice */
+#invoice{width:794px;min-height:1123px;background:var(--c-bg);position:relative;font-size:12px;color:var(--c-text);transform-origin:top left;overflow:hidden}
+
+/* ===== Invoice 1 (Purple) ===== */
+#invoice.t1{font-size:13px}
+#invoice.t1 .top{background:var(--c-head);padding:36px 55px 30px;border-bottom-right-radius:40px;display:flex;justify-content:space-between;min-height:200px}
+#invoice.t1 .top .l{color:var(--c-muted);line-height:1.6;white-space:pre-line}
+#invoice.t1 .top img.logo{max-height:60px;max-width:200px;display:block;margin-bottom:10px}
+#invoice.t1 .top .r{text-align:right}
+#invoice.t1 .top .r b.t{font-size:38px;color:var(--c-acc);display:block}
+#invoice.t1 .sm{font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--c-acc);text-transform:uppercase}
+#invoice.t1 .mid{display:flex;justify-content:space-between;padding:30px 55px 10px}
+#invoice.t1 .mid .meta td{padding:3px 12px 3px 0;color:var(--c-muted)}#invoice.t1 .meta td+td{font-weight:700;color:var(--c-text)}
+#invoice.t1 .qr{text-align:center;font-size:10px;color:var(--c-muted)}
+#invoice.t1 .qr div{display:inline-block;padding:4px;border:1px solid var(--c-line);border-radius:8px}
+#invoice.t1 table.it{width:calc(100% - 110px);margin:20px 55px 0;border-collapse:collapse}
+#invoice.t1 .it th{background:var(--c-thbg);color:var(--c-acc);font-size:11px;letter-spacing:.08em;padding:12px 10px;text-align:right;border:1px solid var(--c-line)}
+#invoice.t1 .it tbody tr:nth-child(even){background:var(--c-zebra)}
+#invoice.t1 .it th:nth-child(2),#invoice.t1 .it td:nth-child(2){text-align:left}
+#invoice.t1 .it th:first-child,#invoice.t1 .it td:first-child{text-align:left;color:var(--c-muted);width:30px}
+#invoice.t1 .it td{padding:15px 10px;border:1px solid var(--c-line);text-align:right}
+#invoice.t1 .it td:nth-child(2){font-weight:700}#invoice.t1 .it td:last-child{font-weight:700}
+#invoice.t1 .tot{margin:26px 55px 0 auto;width:340px}
+#invoice.t1 .tot .row{display:flex;justify-content:space-between;padding:6px 10px;color:var(--c-muted)}
+#invoice.t1 .due{background:var(--c-acc);color:var(--c-totaltx);border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px}
+#invoice.t1 .due span.n{font-size:24px}
+#invoice.t1 .bot{display:flex;justify-content:space-between;padding:34px 55px 90px;align-items:flex-end}
+#invoice.t1 .bot td{padding:3px 14px 3px 0;color:var(--c-muted);vertical-align:top}
+#invoice.t1 .sg{width:230px;text-align:center;color:var(--c-muted);font-size:12px;flex:none}
+#invoice.t1 .sg img{max-height:70px;max-width:100%;display:block;margin:0 auto}
+#invoice.t1 .sg .ln{border-top:1px solid var(--c-text);margin-top:6px;padding-top:6px}
+#invoice.t1 .foot{position:absolute;bottom:0;left:55px;right:55px;border-top:1px solid var(--c-line);padding:14px 0;display:flex;justify-content:space-between;color:var(--c-muted);font-size:11px}
+
+/* ===== Invoice 2 (Green & Navy) ===== */
+#invoice.t2{font-size:12.5px}
+#invoice.t2 .hd{background:var(--c-head);color:var(--c-headtx);height:250px;position:relative;padding:62px 48px 0;display:flex;justify-content:space-between}
+#invoice.t2 .hd::before{content:"";position:absolute;top:0;left:0;width:400px;height:20px;background:var(--c-acc);clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%)}
+#invoice.t2 .hd::after{content:"";position:absolute;right:0;top:100%;width:400px;height:22px;background:var(--c-acc);clip-path:polygon(0 0,100% 0,100% 100%,26px 100%)}
+#invoice.t2 .lg{max-width:250px}
+#invoice.t2 .lgbox{display:inline-block;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+#invoice.t2 .lgbox img{display:block;max-height:56px;max-width:200px}
+#invoice.t2 .bname{font-size:20px;font-weight:800;line-height:1.2}
+#invoice.t2 .hd .r{text-align:right}
+#invoice.t2 .hd .t{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1;text-transform:uppercase}
+#invoice.t2 .mt{margin:14px 0 0 auto;border-collapse:collapse}
+#invoice.t2 .mt td{padding:3px 0;font-size:11.5px;font-weight:700}
+#invoice.t2 .mt td.ml{text-align:right;padding-right:16px}
+#invoice.t2 .mt td.mv{text-align:left;min-width:92px}
+#invoice.t2 .s2{display:flex;gap:26px;padding:52px 48px 0;align-items:flex-start}
+#invoice.t2 .lb{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-acc)}
+#invoice.t2 .cname{font-size:23px;font-weight:800;margin:6px 0 10px;line-height:1.15}
+#invoice.t2 .cl{font-size:11px;line-height:1.7;color:var(--c-muted)}#invoice.t2 .cl b{color:var(--c-text);margin-right:6px}
+#invoice.t2 .s2a{width:230px;flex:none}
+#invoice.t2 .s2b{flex:1;min-width:0}
+#invoice.t2 .pt{font-weight:800;color:var(--c-acc);font-size:13px;margin-bottom:10px}
+#invoice.t2 .pm{display:grid;grid-template-columns:78px 1fr;gap:8px;font-size:11px;margin-bottom:7px;line-height:1.4}
+#invoice.t2 .pm .k{color:var(--c-muted)}#invoice.t2 .pm .v b{display:block}
+#invoice.t2 .qr{width:92px;flex:none;text-align:center;font-size:9.5px;color:var(--c-muted)}
+#invoice.t2 .qr div{display:inline-block;padding:4px;border:1px dashed var(--c-line);border-radius:8px;background:#fff}
+#invoice.t2 table.it{width:calc(100% - 96px);margin:26px 48px 0;border-collapse:separate;border-spacing:0}
+#invoice.t2 .it th{background:var(--c-acc);color:var(--c-ontx);font-size:10.5px;letter-spacing:.07em;padding:11px 10px;text-align:right;border-left:1px solid rgba(255,255,255,.28)}
+#invoice.t2 .it th:first-child{border-left:0;border-top-left-radius:6px;text-align:left;width:30px}
+#invoice.t2 .it th:last-child{border-top-right-radius:6px}
+#invoice.t2 .it th:nth-child(2),#invoice.t2 .it td:nth-child(2){text-align:left}
+#invoice.t2 .it td{padding:12px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t2 .it td:first-child{text-align:left;color:var(--c-muted)}
+#invoice.t2 .it td:nth-child(2){font-weight:600}#invoice.t2 .it td:last-child{font-weight:800}
+#invoice.t2 .it tbody tr:nth-child(even){background:var(--c-zebra)}
+#invoice.t2 .s3{display:flex;justify-content:space-between;gap:20px;padding:26px 48px 0}
+#invoice.t2 .ty{font-weight:800;font-size:14px;margin-bottom:12px}
+#invoice.t2 .ic{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:11px;color:var(--c-muted)}
+#invoice.t2 .ic i{font-style:normal;width:19px;height:19px;border-radius:4px;background:var(--c-acc);color:var(--c-ontx);font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center;flex:none}
+#invoice.t2 .tot{width:240px;flex:none}
+#invoice.t2 .tot .row{display:flex;justify-content:space-between;padding:6px 8px 12px;color:var(--c-muted)}
+#invoice.t2 .due{background:var(--c-acc);color:var(--c-ontx);padding:16px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+#invoice.t2 .due .n{font-size:22px}
+#invoice.t2 .s4{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:56px 48px 120px}
+#invoice.t2 .tc{font-size:11px;color:var(--c-muted);max-width:330px;line-height:1.5;white-space:pre-line}
+#invoice.t2 .tc b{display:block;color:var(--c-text);font-size:13px;margin-bottom:6px}
+#invoice.t2 .sg{width:240px;text-align:center;flex:none}
+#invoice.t2 .sg img{max-height:70px;max-width:100%;display:block;margin:0 auto}
+#invoice.t2 .sg .ln{border-top:1px solid var(--c-muted);margin-top:6px;padding-top:7px;font-size:11.5px;font-weight:700;color:var(--c-text)}
+#invoice.t2 .ft{position:absolute;left:48px;right:48px;bottom:44px;font-size:9.5px;color:var(--c-muted)}
+#invoice.t2 .bl{position:absolute;left:0;bottom:0;width:340px;height:22px;background:var(--c-acc);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+#invoice.t2 .br{position:absolute;right:0;bottom:0;width:420px;height:22px;background:var(--c-head);clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+
+/* ===== Invoice 3 (Charcoal) ===== */
+#invoice.t3 .top{display:flex;justify-content:space-between;align-items:center;margin:48px 50px 0;padding-bottom:30px;border-bottom:1px solid var(--c-line);min-height:92px}
+#invoice.t3 .top img{max-height:50px;max-width:200px;display:block}
+#invoice.t3 .top .t{font-size:42px;font-weight:800;letter-spacing:.5px;color:var(--c-title);text-transform:uppercase;line-height:1;margin-left:auto}
+#invoice.t3 .s2{display:flex;gap:16px;padding:22px 50px 0;align-items:flex-start}
+#invoice.t3 .pa{width:165px;flex:none}
+#invoice.t3 .ar{width:26px;flex:none;text-align:center;font-size:15px;color:var(--c-muted);margin-top:22px}
+#invoice.t3 .lb{font-size:11px;color:var(--c-muted);margin-bottom:8px}
+#invoice.t3 .nm{font-size:15px;font-weight:800;margin-bottom:9px;line-height:1.2}
+#invoice.t3 .cl{font-size:10px;color:var(--c-muted);line-height:1.75}
+#invoice.t3 .bx{flex:1;margin-left:14px;min-width:0;background:var(--c-box);color:var(--c-boxtx);padding:16px 16px 18px;display:flex;justify-content:space-between;gap:12px}
+#invoice.t3 .bx .bt{font-size:12px;font-weight:800;margin-bottom:12px}
+#invoice.t3 .bx .bd{font-size:9.5px;line-height:1.9;opacity:.85}
+#invoice.t3 .bx .bto{text-align:right}
+#invoice.t3 .bx .am{font-size:21px;font-weight:800;white-space:nowrap}#invoice.t3 .bx .am small{font-size:10px;margin-right:3px}
+#invoice.t3 table.it{width:calc(100% - 100px);margin:30px 50px 0;border-collapse:collapse;border-top:1.5px solid var(--c-rule)}
+#invoice.t3 .it th{font-size:11px;font-weight:700;padding:14px 10px;text-align:right;border-bottom:1.5px solid var(--c-rule)}
+#invoice.t3 .it th:first-child,#invoice.t3 .it td:first-child{text-align:left;width:46px;color:var(--c-num)}
+#invoice.t3 .it th:nth-child(2),#invoice.t3 .it td:nth-child(2){text-align:left}
+#invoice.t3 .it td{padding:17px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t3 .it td:nth-child(2){font-weight:600;font-size:12px}
+#invoice.t3 .it td:nth-child(3),#invoice.t3 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t3 .it td:last-child{font-weight:800}
+#invoice.t3 .it tbody tr:last-child td{border-bottom:1.5px solid var(--c-rule)}
+#invoice.t3 .s3{display:flex;justify-content:space-between;gap:24px;padding:26px 50px 0}
+#invoice.t3 .pt{font-weight:800;font-size:12px;margin-bottom:12px}
+#invoice.t3 .pm{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:11px;margin-bottom:9px;line-height:1.45}
+#invoice.t3 .pm .k{color:var(--c-muted)}#invoice.t3 .pm .v b{display:block;font-weight:600}
+#invoice.t3 .tot{width:205px;flex:none}
+#invoice.t3 .tot .sub{display:flex;justify-content:space-between;padding:9px 4px;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);font-size:11px;color:var(--c-muted)}
+#invoice.t3 .tot .tt{display:flex;justify-content:space-between;padding:11px 4px;font-weight:800;font-size:12px;border-bottom:1.5px solid var(--c-rule)}
+#invoice.t3 .s4{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:40px 50px 110px}
+#invoice.t3 .tb{width:272px;flex:none;background:var(--c-box);color:var(--c-boxtx);padding:24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#invoice.t3 .tb .a{font-size:13px;font-weight:800;margin-bottom:10px;line-height:1.3}
+#invoice.t3 .tb .b{font-size:10.5px;opacity:.8;line-height:1.5;white-space:pre-line}
+#invoice.t3 .qr{text-align:center;font-size:8.5px;opacity:.9;flex:none}
+#invoice.t3 .qr div{display:inline-block;padding:4px;background:#fff;border-radius:4px;margin-bottom:5px}
+#invoice.t3 .sg{width:182px;text-align:center;flex:none;margin-top:6px}
+#invoice.t3 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t3 .sg .ln{border-top:1px solid var(--c-rule);border-bottom:1px solid var(--c-line);padding:9px 0;font-size:11px;color:var(--c-muted);margin-top:4px}
+#invoice.t3 .ft{position:absolute;left:50px;right:50px;bottom:22px;font-size:9px;color:var(--c-muted)}
+
+/* ===== Invoice 4 (Navy) ===== */
+#invoice.t4 .lgw{padding:44px 66px 0;min-height:104px}
+#invoice.t4 .lgw img{max-height:58px;max-width:220px;display:block}
+#invoice.t4 .bn{font-weight:800;font-size:16px;color:var(--c-navy);margin-top:6px}
+#invoice.t4 .band{position:relative;height:30px;background:var(--c-navy);margin-top:14px}
+#invoice.t4 .band span{position:absolute;right:70px;top:0;height:30px;line-height:30px;padding:0 16px;background:var(--c-box);color:var(--c-navy);font-size:21px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+#invoice.t4 .s2{display:flex;justify-content:space-between;gap:18px;padding:28px 66px 0;align-items:flex-start}
+#invoice.t4 .to{flex:1;min-width:0}
+#invoice.t4 .to .h{font-size:16px;font-weight:800;color:var(--c-navy);margin-bottom:12px}
+#invoice.t4 .to .cn{font-weight:800;font-size:13px;margin-bottom:8px}
+#invoice.t4 .cl{font-size:10.5px;color:var(--c-muted);line-height:1.8}#invoice.t4 .cl b{color:var(--c-text);margin-right:6px}
+#invoice.t4 .meta{font-size:13px;font-weight:700;line-height:1.75;width:200px;flex:none}
+#invoice.t4 .qr{width:84px;flex:none;text-align:center;font-size:8.5px;color:var(--c-muted)}
+#invoice.t4 .qr .bx{display:inline-block;padding:4px;border:1px dashed var(--c-rule);border-radius:6px;background:#fff;margin-bottom:5px}
+#invoice.t4 table.it{width:calc(100% - 132px);margin:36px 66px 0;border-collapse:collapse;border:1px solid var(--c-rule)}
+#invoice.t4 .it th{background:var(--c-navy);color:var(--c-navytx);font-size:10px;letter-spacing:.07em;padding:14px 10px;text-align:right;border-left:1px solid rgba(255,255,255,.3)}
+#invoice.t4 .it th:first-child{width:34px;text-align:center;border-left:0}
+#invoice.t4 .it th:nth-child(2),#invoice.t4 .it td:nth-child(2){text-align:left}
+#invoice.t4 .it td{padding:15px 10px;border:1px solid var(--c-rule);text-align:right}
+#invoice.t4 .it td:first-child{text-align:center;color:var(--c-num)}
+#invoice.t4 .it td:nth-child(2){font-weight:600}
+#invoice.t4 .it td:nth-child(3),#invoice.t4 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t4 .it td:last-child{font-weight:800}
+#invoice.t4 .nt{padding:28px 66px 0;font-size:11px;white-space:pre-line}
+#invoice.t4 .nt b{display:block;font-size:10.5px;margin-bottom:6px}
+#invoice.t4 .s3{display:flex;justify-content:space-between;gap:30px;padding:70px 66px 0;align-items:flex-start}
+#invoice.t4 .bk{flex:1;min-width:0}
+#invoice.t4 .sh{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-navy);margin-bottom:14px}
+#invoice.t4 .bl{font-size:11px;line-height:1.5;margin-bottom:8px}#invoice.t4 .bl b{font-weight:800}
+#invoice.t4 .rt{width:270px;flex:none}
+#invoice.t4 .sub{display:flex;justify-content:space-between;padding:4px 4px 12px;font-size:11px;color:var(--c-muted)}#invoice.t4 .sub b{color:var(--c-text)}
+#invoice.t4 .due{background:var(--c-navy);color:var(--c-navytx);padding:15px 10px;text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+#invoice.t4 .rt .sh{margin-top:26px}
+#invoice.t4 .s4{display:flex;justify-content:flex-end;padding:56px 66px 130px}
+#invoice.t4 .sg{width:182px;text-align:center}
+#invoice.t4 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t4 .sg .ln{border-top:1px solid var(--c-rule);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t4 .fo{position:absolute;left:66px;right:66px;bottom:0;border-top:2px solid var(--c-navy);padding:14px 0 18px;font-size:10.5px;font-weight:800}
+
+/* ===== Invoice 5 (Scarlet) ===== */
+#invoice.t5 .rb{position:absolute;top:0;left:0;right:0;height:49px;background:var(--c-acc)}
+#invoice.t5 .ci{position:absolute;right:48px;top:0;height:49px;display:flex;align-items:center;gap:22px;color:var(--c-ontx);font-size:10.5px}
+#invoice.t5 .ci b{margin-right:7px}
+#invoice.t5 .db{position:absolute;top:0;left:0;width:360px;height:135px;background:var(--c-dark);border-bottom-right-radius:130px;padding:26px 0 0 48px;color:var(--c-ontx)}
+#invoice.t5 .lgbox{display:inline-block;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:8px}
+#invoice.t5 .lgbox img{display:block;max-height:46px;max-width:170px}
+#invoice.t5 .bn{font-size:15px;font-weight:800;line-height:1.2;max-width:250px}
+#invoice.t5 .sp{height:168px}
+#invoice.t5 .s2{display:flex;justify-content:space-between;gap:20px;padding:6px 48px 0;align-items:flex-start}
+#invoice.t5 .to .lb{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-acc)}
+#invoice.t5 .to .cn{font-size:24px;font-weight:800;margin:8px 0 12px;line-height:1.15}
+#invoice.t5 .cl{font-size:10.5px;color:var(--c-muted);line-height:1.8}#invoice.t5 .cl b{color:var(--c-text);margin-right:7px}
+#invoice.t5 .rr{width:290px;flex:none}
+#invoice.t5 .rr .t{font-size:40px;font-weight:800;text-align:right;line-height:1;text-transform:uppercase}
+#invoice.t5 .mt{margin:14px 0 0 auto;border-collapse:collapse}
+#invoice.t5 .mt td{padding:4px 0;font-size:10.5px;font-weight:700}
+#invoice.t5 .mt td.ml{text-align:right;color:var(--c-num);padding-right:24px}
+#invoice.t5 .mt td.mv{text-align:right}
+#invoice.t5 .pmb{margin:20px 0 0 auto;width:240px}
+#invoice.t5 .pt{font-weight:800;color:var(--c-acc);font-size:11.5px;margin-bottom:10px}
+#invoice.t5 .pm{display:grid;grid-template-columns:82px 1fr;gap:8px;font-size:10.5px;margin-bottom:7px;line-height:1.4}
+#invoice.t5 .pm .k{color:var(--c-muted)}#invoice.t5 .pm .v{font-weight:600}#invoice.t5 .pm .v b{display:block;font-weight:700}
+#invoice.t5 table.it{width:calc(100% - 96px);margin:26px 48px 0;border-collapse:separate;border-spacing:0}
+#invoice.t5 .it th{background:var(--c-acc);color:var(--c-ontx);font-size:10px;letter-spacing:.06em;padding:13px 10px;text-align:right;border-left:1px solid rgba(255,255,255,.3)}
+#invoice.t5 .it th:first-child{width:34px;text-align:center;border-left:0;border-top-left-radius:10px}
+#invoice.t5 .it th:last-child{border-top-right-radius:10px}
+#invoice.t5 .it th:nth-child(2),#invoice.t5 .it td:nth-child(2){text-align:left}
+#invoice.t5 .it td{padding:14px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t5 .it td:first-child{text-align:center;color:var(--c-num)}
+#invoice.t5 .it td:nth-child(2){font-weight:600}
+#invoice.t5 .it td:nth-child(n+3){border-left:1px solid var(--c-line)}
+#invoice.t5 .it td:nth-child(3),#invoice.t5 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t5 .it td:last-child{font-weight:800}
+#invoice.t5 .s3{display:flex;justify-content:space-between;gap:20px;padding:0 48px;align-items:flex-start}
+#invoice.t5 .lf{padding-top:22px;flex:1;min-width:0}
+#invoice.t5 .lf .th{font-size:13px;font-weight:800;margin-bottom:14px}
+#invoice.t5 .lf .tl{font-size:10px;font-weight:800;color:var(--c-acc);margin-bottom:6px}
+#invoice.t5 .lf .tx{font-size:10.5px;color:var(--c-num);white-space:pre-line;line-height:1.5}
+#invoice.t5 .rt{width:240px;flex:none}
+#invoice.t5 .sub{display:flex;justify-content:space-between;padding:11px 14px;border:1px solid var(--c-line);border-top:0;font-size:11px;color:var(--c-muted)}#invoice.t5 .sub b{color:var(--c-text)}
+#invoice.t5 .due{background:var(--c-acc);color:var(--c-ontx);padding:17px 14px;border-radius:0 0 14px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+#invoice.t5 .due small{font-size:10px;margin-right:3px}#invoice.t5 .due .n{font-size:20px}
+#invoice.t5 .s4{display:flex;gap:18px;padding:46px 48px 130px;align-items:flex-end}
+#invoice.t5 .sg{width:220px;text-align:center}
+#invoice.t5 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t5 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t5 .qr{text-align:center;font-size:8px;color:var(--c-num);flex:none}
+#invoice.t5 .qr .bx{display:inline-block;padding:4px;border:1px dashed var(--c-line);border-radius:6px;background:#fff;margin-bottom:5px}
+#invoice.t5 .ft{position:absolute;left:48px;bottom:84px;font-size:9.5px;color:var(--c-muted);max-width:420px}
+#invoice.t5 .bl{position:absolute;left:0;bottom:0;width:300px;height:30px;background:var(--c-acc)}
+#invoice.t5 .br{position:absolute;right:0;bottom:0;width:470px;height:66px;background:var(--c-dark);border-top-left-radius:66px}
+
+/* ===== Invoice 6 (Red & Black) ===== */
+#invoice.t6 .hd{height:140px;background:var(--c-dark);position:relative}
+#invoice.t6 .hl{position:absolute;left:48px;top:34px;display:flex;align-items:center;gap:16px;color:var(--c-ontx);max-width:440px}
+#invoice.t6 .lgbox{background:#fff;border-radius:12px;padding:8px 14px;flex:none}
+#invoice.t6 .lgbox img{display:block;max-height:46px;max-width:160px}
+#invoice.t6 .bn{font-size:17px;font-weight:800;line-height:1.2}
+#invoice.t6 .rd{position:absolute;left:516px;top:0;width:230px;height:184px;background:var(--c-acc);display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;color:var(--c-ontx);font-size:34px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#invoice.t6 .cr{display:flex;gap:44px;padding:20px 48px 0;font-size:10px;color:var(--c-num);line-height:1.65;min-height:44px}
+#invoice.t6 .cr>div{max-width:200px}
+#invoice.t6 .s2{display:flex;justify-content:space-between;gap:16px;padding:34px 48px 0;align-items:flex-start}
+#invoice.t6 .to .lb{font-size:11px;text-transform:uppercase;color:var(--c-num);letter-spacing:.03em}
+#invoice.t6 .to .cn{font-size:21px;font-weight:800;color:var(--c-acc);margin:7px 0 10px;line-height:1.15}
+#invoice.t6 .cl{font-size:10.5px;color:var(--c-muted);line-height:1.8}#invoice.t6 .cl b{color:var(--c-text);margin-right:7px}
+#invoice.t6 .rg{display:flex;gap:16px;align-items:flex-start;flex:none}
+#invoice.t6 .mt{border-collapse:collapse}
+#invoice.t6 .mt td{padding:4px 0;font-size:10.5px}
+#invoice.t6 .mt td.ml{color:var(--c-num);font-weight:700;padding-right:26px;white-space:nowrap}
+#invoice.t6 .mt td.mv{text-align:right;font-weight:600}
+#invoice.t6 .qr{width:82px;text-align:center;font-size:8px;color:var(--c-num);flex:none}
+#invoice.t6 .qr .bx{display:inline-block;padding:4px;border:1px dashed var(--c-line);border-radius:6px;background:#fff;margin-bottom:5px}
+#invoice.t6 table.it{width:calc(100% - 96px);margin:22px 48px 0;border-collapse:collapse}
+#invoice.t6 .it th{background:var(--c-acc);color:var(--c-ontx);font-size:10px;letter-spacing:.06em;padding:13px 10px;text-align:right}
+#invoice.t6 .it th:nth-child(n+4){border-left:1px solid rgba(255,255,255,.3)}
+#invoice.t6 .it th:first-child{width:34px;text-align:center}
+#invoice.t6 .it th:nth-child(2),#invoice.t6 .it td:nth-child(2){text-align:left}
+#invoice.t6 .it td{padding:14px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t6 .it td:first-child{text-align:center;color:var(--c-num)}
+#invoice.t6 .it td:nth-child(2){font-weight:600}
+#invoice.t6 .it td:nth-child(3),#invoice.t6 .it td:nth-child(4){background:var(--c-col1);color:var(--c-num)}
+#invoice.t6 .it td:last-child{background:var(--c-col2);font-weight:800}
+#invoice.t6 .s3{display:flex;justify-content:space-between;gap:24px;padding:26px 48px 0;align-items:flex-start}
+#invoice.t6 .pt{font-weight:800;font-size:12px;margin-bottom:12px}
+#invoice.t6 .pm{display:grid;grid-template-columns:86px 1fr;gap:8px;font-size:10.5px;margin-bottom:8px;line-height:1.4}
+#invoice.t6 .pm .k{color:var(--c-num)}#invoice.t6 .pm .v{font-weight:600}#invoice.t6 .pm .v b{display:block;font-weight:700}
+#invoice.t6 .rt{width:235px;flex:none}
+#invoice.t6 .sub{display:flex;justify-content:space-between;padding:8px 4px 12px;font-size:11px;color:var(--c-num)}#invoice.t6 .sub b{color:var(--c-text)}
+#invoice.t6 .gt{background:var(--c-col2);padding:15px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px}
+#invoice.t6 .gt small{font-size:10px;font-weight:600;margin-right:4px}#invoice.t6 .gt .n{font-size:17px}
+#invoice.t6 .s4{display:flex;justify-content:flex-end;padding:44px 48px 170px}
+#invoice.t6 .sg{width:220px;text-align:center}
+#invoice.t6 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t6 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t6 .fb{position:absolute;left:0;right:0;bottom:0}
+#invoice.t6 .tch{padding:0 48px 8px;font-size:10.5px;font-weight:800;color:var(--c-acc)}
+#invoice.t6 .bd{background:var(--c-col1);padding:20px 48px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;font-size:10px;color:var(--c-num);min-height:56px}
+#invoice.t6 .bd .l{font-size:10.5px;white-space:pre-line}
+#invoice.t6 .bd .r{text-align:right;line-height:1.6}
+
+/* ===== Invoice 7 (Sky) ===== */
+#invoice.t7 .top{position:relative;height:150px}
+#invoice.t7 .lgw{position:absolute;left:48px;top:44px;max-width:300px}
+#invoice.t7 .lgw img{display:block;max-height:50px;max-width:200px;margin-bottom:8px}
+#invoice.t7 .bn{font-size:15px;font-weight:800;line-height:1.2}
+#invoice.t7 .ct{position:absolute;right:48px;top:38px;font-size:10.5px;color:var(--c-muted)}
+#invoice.t7 .ct div{border-left:2px solid var(--c-acc);padding-left:9px;margin-bottom:4px;line-height:16px;min-width:140px}
+#invoice.t7 .ti{text-align:right;padding:0 48px;font-size:36px;font-weight:500;letter-spacing:11px;line-height:50px;text-transform:uppercase;color:var(--c-text)}
+#invoice.t7 .ti span{margin-right:-11px}
+#invoice.t7 .s2{display:flex;justify-content:space-between;gap:20px;padding:22px 48px 0;align-items:flex-start}
+#invoice.t7 .to{width:232px;flex:none}
+#invoice.t7 .to .lb{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--c-num)}
+#invoice.t7 .to .cn{font-size:19px;font-weight:800;margin:8px 0 0;padding-bottom:9px;border-bottom:2px solid var(--c-acc);line-height:1.2}
+#invoice.t7 .cl{font-size:10.5px;color:var(--c-muted);line-height:1.85;margin-top:12px}#invoice.t7 .cl b{color:var(--c-text);margin-right:7px}
+#invoice.t7 .dt{border-collapse:collapse;width:178px;flex:none}
+#invoice.t7 .dt td{padding:3.5px 0;font-size:11px}
+#invoice.t7 .dt td:last-child{text-align:right}
+#invoice.t7 .dt .tdue td{font-weight:800;padding-bottom:6px}#invoice.t7 .dt .tdue td:last-child{color:var(--c-acc);font-size:12.5px}
+#invoice.t7 table.it{width:calc(100% - 96px);margin:14px 48px 0;border-collapse:collapse}
+#invoice.t7 .it th{background:var(--c-acc);color:var(--c-ontx);font-size:10px;letter-spacing:.07em;padding:11px 10px;text-align:right}
+#invoice.t7 .it th:first-child{width:38px;text-align:left}
+#invoice.t7 .it th:nth-child(2),#invoice.t7 .it td:nth-child(2){text-align:left}
+#invoice.t7 .it td{padding:14px 10px;border-bottom:3px solid var(--c-bg);text-align:right;background:var(--c-row)}
+#invoice.t7 .it td:first-child{text-align:left;color:var(--c-num)}
+#invoice.t7 .it td:nth-child(2){font-weight:600}
+#invoice.t7 .it td:nth-child(3){background:var(--c-row2);color:var(--c-num)}
+#invoice.t7 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t7 .it td:last-child{background:var(--c-row2);font-weight:800}
+#invoice.t7 .s3{display:flex;justify-content:space-between;gap:24px;padding:26px 48px 0;align-items:flex-start}
+#invoice.t7 .pt{font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-acc);margin-bottom:12px}
+#invoice.t7 .pm{display:grid;grid-template-columns:84px 1fr;gap:8px;font-size:10.5px;margin-bottom:8px;line-height:1.4}
+#invoice.t7 .pm .k{color:var(--c-num)}#invoice.t7 .pm .v b{display:block;font-weight:600}
+#invoice.t7 .rt{width:272px;flex:none}
+#invoice.t7 .sub{display:flex;justify-content:space-between;padding:8px 18px 14px 14px;font-size:11px;color:var(--c-muted)}
+#invoice.t7 .due{background:var(--c-acc);color:var(--c-ontx);padding:18px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px}
+#invoice.t7 .due small{font-size:10px;margin-right:4px}#invoice.t7 .due .n{font-size:19px}
+#invoice.t7 .s4{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding:18px 48px 190px}
+#invoice.t7 .lf{display:flex;gap:16px;align-items:flex-start}
+#invoice.t7 .tb{width:300px;background:var(--c-note);padding:14px 16px}
+#invoice.t7 .tb .h{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c-acc);margin-bottom:9px}
+#invoice.t7 .tb .x{font-size:10.5px;color:var(--c-muted);white-space:pre-line;line-height:1.5}
+#invoice.t7 .qr{text-align:center;font-size:8px;color:var(--c-num);flex:none}
+#invoice.t7 .qr .bx{display:inline-block;padding:4px;border:1px dashed var(--c-line);border-radius:6px;background:#fff;margin-bottom:5px}
+#invoice.t7 .sg{width:220px;text-align:center;flex:none}
+#invoice.t7 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t7 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t7 .ft{position:absolute;left:48px;bottom:70px;font-size:9.5px;color:var(--c-muted);max-width:420px}
+#invoice.t7 .bt{position:absolute;left:0;right:0;bottom:0;height:54px;background:var(--c-dark);display:flex;align-items:center;padding:0 48px;color:var(--c-ontx);font-weight:800;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+#invoice.t7 .rbn{position:absolute;right:89px;bottom:13px;width:56px;height:59px;background:var(--c-acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+
+/* ===== Invoice 8 (Indigo) ===== */
+#invoice.t8 .hd{position:relative;height:273px;background:var(--c-acc);color:var(--c-ontx)}
+#invoice.t8 .tri{position:absolute;left:72px;bottom:-17px;width:35px;height:17px;background:var(--c-acc);clip-path:polygon(0 0,100% 0,50% 100%)}
+#invoice.t8 .h1{position:absolute;top:29px;left:48px;right:48px;display:flex;align-items:center;gap:16px}
+#invoice.t8 .lgbox{background:#fff;border-radius:12px;padding:9px 14px;flex:none}
+#invoice.t8 .lgbox img{display:block;max-height:46px;max-width:170px}
+#invoice.t8 .bn{font-size:16px;font-weight:800;line-height:1.2;max-width:260px;flex:none}
+#invoice.t8 .dots{flex:1;border-top:2px dotted rgba(255,255,255,.55);margin-top:4px;min-width:30px}
+#invoice.t8 .h2{position:absolute;top:128px;left:48px;right:48px;height:112px;display:flex;align-items:stretch}
+#invoice.t8 .sv{flex:1;display:flex;align-items:center;font-size:27px;font-weight:800;text-transform:uppercase;line-height:1.1;padding-right:20px}
+#invoice.t8 .bt{width:240px;flex:none;border-left:1px solid rgba(255,255,255,.28);border-right:1px solid rgba(255,255,255,.28);padding:4px 22px 0}
+#invoice.t8 .bt .lb{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+#invoice.t8 .bt .cn{font-size:16px;font-weight:800;margin:9px 0 10px;line-height:1.2}
+#invoice.t8 .bt .cl{font-size:10.5px;line-height:1.75;opacity:.9}
+#invoice.t8 .ti{flex:none;display:flex;align-items:center;padding-left:30px;font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+#invoice.t8 .s2{display:flex;justify-content:space-between;gap:20px;padding:34px 48px 0;align-items:flex-start}
+#invoice.t8 .dt{border-collapse:collapse}
+#invoice.t8 .dt td{padding:4px 0;font-size:11px}
+#invoice.t8 .dt td:first-child{color:var(--c-muted);width:62px;padding-right:12px}
+#invoice.t8 .rg{display:flex;gap:16px;align-items:flex-start}
+#invoice.t8 .no{font-weight:800;font-size:11px;text-transform:uppercase;padding-top:2px;white-space:nowrap}
+#invoice.t8 .qr{width:80px;text-align:center;font-size:8px;color:var(--c-num);flex:none}
+#invoice.t8 .qr .bx{display:inline-block;padding:4px;border:1px dashed var(--c-line);border-radius:6px;background:#fff;margin-bottom:5px}
+#invoice.t8 table.it{width:calc(100% - 96px);margin:40px 48px 0;border-collapse:collapse}
+#invoice.t8 .it th{font-size:9.5px;letter-spacing:.07em;padding:12px 10px;text-align:right;background:var(--c-acc);color:var(--c-ontx)}
+#invoice.t8 .it th:nth-child(-n+2){background:none;color:var(--c-dark);border-bottom:2px solid var(--c-dark);text-align:left}
+#invoice.t8 .it th:first-child{width:34px;padding-left:0}
+#invoice.t8 .it th:nth-child(3){clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+#invoice.t8 .it td{padding:14px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t8 .it td:first-child{text-align:left;color:var(--c-num);padding-left:0}
+#invoice.t8 .it td:nth-child(2){text-align:left;font-weight:500}
+#invoice.t8 .it td:nth-child(3),#invoice.t8 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t8 .it td:last-child{font-weight:800}
+#invoice.t8 .s3{display:flex;justify-content:space-between;gap:20px;padding:28px 48px 0;align-items:flex-start}
+#invoice.t8 .td1{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px}
+#invoice.t8 .td2 small{font-size:12px;color:var(--c-muted);font-weight:700;margin-right:6px}#invoice.t8 .td2 .big{font-size:31px;font-weight:800}
+#invoice.t8 .tr{display:flex;justify-content:flex-end;gap:22px;font-size:11px;padding:5px 0}
+#invoice.t8 .tr span:first-child{font-weight:800;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+#invoice.t8 .tr span:last-child{min-width:58px;text-align:right}
+#invoice.t8 .tr.g span:first-child{color:var(--c-acc)}#invoice.t8 .tr.g span:last-child{font-weight:800}
+#invoice.t8 .s4{display:flex;margin:34px 48px 0;padding-top:22px;border-top:1px solid var(--c-line);padding-bottom:130px}
+#invoice.t8 .pc{width:228px;flex:none;border-right:1px solid var(--c-line);padding-right:20px}
+#invoice.t8 .tc{flex:1;padding-left:20px;display:flex;flex-direction:column}
+#invoice.t8 .sh{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c-acc);margin-bottom:14px}
+#invoice.t8 .pm{display:grid;grid-template-columns:76px 1fr;gap:8px;font-size:10.5px;margin-bottom:8px;line-height:1.4}
+#invoice.t8 .pm .k{color:var(--c-muted)}#invoice.t8 .pm .v b{display:block;font-weight:600}
+#invoice.t8 .tx{font-size:10.5px;color:var(--c-muted);white-space:pre-line;line-height:1.5}
+#invoice.t8 .sg{width:222px;text-align:center;align-self:flex-end;margin-top:22px}
+#invoice.t8 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t8 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t8 .fo{position:absolute;left:48px;right:48px;bottom:0;border-top:1px solid var(--c-line);padding:15px 0 20px;font-size:9px;color:var(--c-num)}
 </style>
 </head>
 <body>
-<header>🧾 Invoice Generator</header>
+<header><div class="hwrap">
+<button type="button" class="brand" onclick="showView('home')">
+<div class="bico"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+<div><h1>Invoice Generator</h1><p>Tengeneza, hifadhi &amp; pakua ankara za kitaalamu</p></div>
+</button>
+<nav class="hnav">
+<button type="button" id="nav-home" class="on" onclick="showView('home')"><i class="bi bi-house-door-fill"></i><span class="ntxt">Home</span></button>
+<button type="button" id="nav-saved" onclick="showView('saved')"><i class="bx bx-bookmark-alt-plus"></i><span class="ntxt">Saved</span><span class="badge" id="navcnt">0</span></button>
+<button type="button" id="nav-settings" onclick="showView('settings')"><i class="bi bi-gear-fill"></i><span class="ntxt">Settings</span></button>
+</nav>
+</div></header>
+
 <div class="wrap">
 
-<div id="ed">
-<div class="card"><h2>1. Taarifa za Biashara Yako (Muuzaji)</h2>
-<div class="grid">
-<div><label>Jina la biashara *</label><input id="bn" placeholder="Ibn Academy"></div>
-<div><label>Anuani</label><input id="ba" placeholder="Chukwani - Zanzibar"></div>
-<div><label>Simu</label><input id="bp" type="tel" placeholder="0652146418"></div>
-<div><label>Barua pepe</label><input id="be" type="email" placeholder="mfano@gmail.com"></div>
-<div><label>Tovuti</label><input id="bw" placeholder="www.ibnstores.com"></div>
-<div><label>Logo (picha)</label><input type="file" id="lg" accept="image/*"></div>
+<!-- ===== HOME VIEW ===== -->
+<section id="home" class="view active">
+<div class="hero"><div class="hi">
+<span class="hchip"><i class="fa-solid fa-wand-magic-sparkles"></i> Invoice Generator Studio</span>
+<h2 class="big">Hello! <i class="fa-solid fa-hand"></i> Karibu kutengeneza invoice ya kitaalamu.</h2>
+<p>Chagua template unayoipenda hapa chini, jaza taarifa za biashara na mteja wako, hifadhi invoice ya mteja kwenye kifaa chako, kisha kagua na upakue PDF ya A4 papo hapo.</p>
+<div class="hcta">
+<button class="wbtn" type="button" onclick="document.getElementById('tplsec').scrollIntoView({behavior:'smooth'})"><i class="bi bi-grid-1x2-fill"></i> Chagua Template <i class="bi bi-arrow-down"></i></button>
+<button class="obtn" type="button" onclick="showView('saved')"><i class="bx bx-folder-open"></i> Zilizohifadhiwa (<span id="herocnt">0</span>)</button>
+<button class="obtn" type="button" onclick="showView('settings')"><i class="fa-solid fa-sliders"></i> Settings</button>
+</div>
+<div class="hmeta">
+<span><i class="bi bi-layers-fill"></i> Templates 8 za kisasa</span>
+<span><i class="bi bi-qr-code"></i> QR Code &amp; Sahihi</span>
+<span><i class="bi bi-palette2"></i> Rangi zinazobadilika</span>
+<span><i class="bx bx-check-shield"></i> Hifadhi wateja wako</span>
+</div>
 </div></div>
 
-<div class="card"><h2>2. Taarifa za Invoice</h2>
+<div id="tplsec" class="sechd">
+<div><h3><i class="fa-solid fa-layer-group" style="color:var(--p)"></i> Templates Zote za Invoice</h3><p>Bofya template yoyote ili kufungua ukurasa wa kujaza taarifa, kukagua na kupakua.</p></div>
+<span id="homestatus" class="sstatus off"><i class="bx bx-cog"></i><span>Mipangilio haijahifadhiwa</span></span>
+</div>
+<div class="tgrid" id="tgrid"></div>
+
+<div id="recentbox" style="display:none">
+<div class="sechd">
+<div><h3><i class="bx bx-time-five" style="color:var(--p)"></i> Invoice za Hivi Karibuni</h3><p>Invoice za wateja ulizozihifadhi hivi karibuni.</p></div>
+<button class="sec" type="button" onclick="showView('saved')" style="padding:8px 14px;font-size:13px">Angalia zote <i class="bi bi-arrow-right"></i></button>
+</div>
+<div class="slist" id="recentlist"></div>
+</div>
+</section>
+
+<!-- ===== EDITOR VIEW ===== -->
+<section id="ed" class="view">
+<div class="edbar">
+<div class="lf">
+<button class="ghost" type="button" onclick="showView('home')"><i class="bi bi-arrow-left"></i> Rudi Home</button>
+<span class="tplpill"><span class="dot" id="eddot"></span><span id="edtplname">1. Classic Purple</span></span>
+</div>
+<div class="rt">
+<button class="sec" type="button" onclick="applyDefaults(true,true)" title="Ingiza taarifa kutoka Settings"><i class="fa-solid fa-sliders"></i> Ingiza Settings</button>
+<button class="sec" type="button" onclick="fillDemo()"><i class="fa-solid fa-wand-magic-sparkles"></i> Jaza mfano</button>
+<button class="ghost" type="button" onclick="resetForm()"><i class="fa-solid fa-rotate-left"></i> Anza mpya</button>
+<button class="okbtn" type="button" onclick="saveInvoice(false)"><i class="fa-solid fa-floppy-disk"></i> Hifadhi</button>
+</div>
+</div>
+
+<div id="editnote" class="editnote">
+<span id="editnotetxt"></span>
+<button type="button" onclick="saveInvoice(true)"><i class="bi bi-plus-circle"></i> Hifadhi kama mpya</button>
+</div>
+
+<div class="card"><h2><span class="num">1</span><i class="bx bx-buildings hico"></i> Taarifa za Biashara Yako (Muuzaji)</h2>
 <div class="grid">
-<div><label>Namba ya Invoice *</label><input id="no" placeholder="IBN-2610-0001"></div>
-<div><label>Tarehe ya kutoa</label><input type="date" id="d1"></div>
-<div><label>Tarehe ya mwisho kulipa</label><input type="date" id="d2"></div>
-<div><label>Huduma</label><input id="sv" placeholder="Graphic design"></div>
-<div><label>Sarafu</label><input id="cu" value="TZS"></div>
+<div><label><i class="fa-solid fa-store"></i> Jina la biashara *</label><input id="bn" placeholder="Ibn Academy"></div>
+<div><label><i class="fa-solid fa-location-dot"></i> Anuani</label><input id="ba" placeholder="Chukwani - Zanzibar"></div>
+<div><label><i class="fa-solid fa-phone"></i> Simu</label><input id="bp" type="tel" placeholder="0652146418"></div>
+<div><label><i class="fa-solid fa-envelope"></i> Barua pepe</label><input id="be" type="email" placeholder="mfano@gmail.com"></div>
+<div><label><i class="fa-solid fa-globe"></i> Tovuti</label><input id="bw" placeholder="www.ibnstores.com"></div>
+<div><label><i class="fa-solid fa-image"></i> Logo (picha)</label><input type="file" id="lg" accept="image/*"><div id="lgmsg" class="fmsg"></div></div>
 </div></div>
 
-<div class="card"><h2>3. Taarifa za Mteja (Bill To)</h2>
+<div class="card"><h2><span class="num">2</span><i class="bx bx-receipt hico"></i> Taarifa za Invoice</h2>
 <div class="grid">
-<div><label>Jina la mteja *</label><input id="cn" placeholder="Joha Mkima"></div>
-<div><label>Anuani</label><input id="ca" placeholder="Mbezi - Dar es salaam"></div>
-<div><label>Barua pepe</label><input id="ce" type="email" placeholder="mteja@gmail.com"></div>
-<div><label>Simu</label><input id="cp" type="tel" placeholder="0652146419"></div>
+<div><label><i class="fa-solid fa-hashtag"></i> Namba ya Invoice *</label><input id="no" placeholder="IBN-2610-0001"></div>
+<div><label><i class="bi bi-calendar-event"></i> Tarehe ya kutoa</label><input type="date" id="d1"></div>
+<div><label><i class="bi bi-calendar-check"></i> Tarehe ya mwisho kulipa</label><input type="date" id="d2"></div>
+<div><label><i class="fa-solid fa-briefcase"></i> Huduma</label><input id="sv" placeholder="Graphic design"></div>
+<div><label><i class="fa-solid fa-coins"></i> Sarafu</label><input id="cu" value="TZS"></div>
 </div></div>
 
-<div class="card"><h2>4. Bidhaa / Huduma</h2>
+<div class="card"><h2><span class="num">3</span><i class="fa-solid fa-user-tie hico"></i> Taarifa za Mteja (Invoice to / Bill To)</h2>
+<div class="grid">
+<div><label><i class="bi bi-person-fill"></i> Jina la mteja *</label><input id="cn" placeholder="Joha Mkima"></div>
+<div><label><i class="fa-solid fa-phone"></i> Simu</label><input id="cp" type="tel" placeholder="0652146419"></div>
+<div><label><i class="fa-solid fa-envelope"></i> Barua pepe</label><input id="ce" type="email" placeholder="mteja@gmail.com"></div>
+<div><label><i class="fa-solid fa-location-dot"></i> Anuani</label><input id="ca" placeholder="Mbezi - Dar es salaam"></div>
+</div></div>
+
+<div class="card"><h2><span class="num">4</span><i class="fa-solid fa-list-check hico"></i> Bidhaa / Huduma</h2>
 <div id="items"></div>
-<button class="sec" type="button" onclick="addItem()">+ Ongeza kipengele</button>
-<p style="text-align:right;font-weight:700;margin:10px 0 0">Jumla: <span id="sumv">0</span></p>
+<div class="sumbar"><button class="sec" type="button" onclick="addItem()"><i class="bi bi-plus-circle-fill"></i> Ongeza kipengele</button><div class="sumtxt">Jumla: <span id="sumv">0</span></div></div>
 </div>
 
-<div class="card"><h2>5. Maelezo ya Malipo</h2>
+<div class="card"><h2><span class="num">5</span><i class="bx bx-wallet hico"></i> Maelezo ya Malipo</h2>
 <div id="pays"></div>
-<button class="sec" type="button" onclick="addPay()">+ Ongeza njia ya malipo</button>
-<div style="margin-top:14px"><label>Ujumbe wa shukrani</label><input id="th" value="Thank you for your business."></div>
+<button class="sec" type="button" onclick="addPay()"><i class="bi bi-plus-circle-fill"></i> Ongeza njia ya malipo</button>
 </div>
 
-<div class="card"><h2>6. Sahihi</h2>
-<label>Chora sahihi hapa chini (kwa kidole au mouse)</label>
+<div class="card"><h2><span class="num">6</span><i class="fa-solid fa-file-lines hico"></i> Maelezo ya Chini</h2>
+<div class="grid">
+<div><label><i class="fa-regular fa-comment-dots"></i> Ujumbe wa shukrani</label><input id="th" value="Thank you for your business."></div>
+<div><label><i class="bi bi-file-earmark-text"></i> Terms &amp; conditions / Notes</label><input id="tc" value="Thank you for your business."></div>
+<div style="grid-column:1/-1"><label><i class="bi bi-layout-text-window-reverse"></i> Maandishi ya chini ya ukurasa (footer)</label><input id="ft" placeholder="Yakiachwa wazi yatajazwa kiotomatiki (kwa templates zenye footer)"></div>
+</div></div>
+
+<div class="card"><h2><span class="num">7</span><i class="fa-solid fa-signature hico"></i> Sahihi</h2>
+<label><i class="fa-solid fa-pen-nib"></i> Chora sahihi hapa chini (kwa kidole au mouse)</label>
 <canvas id="sig" width="840" height="280"></canvas>
-<div class="bar" style="justify-content:flex-start;margin:8px 0 0">
-<button class="sec" type="button" onclick="clearSig()" style="flex:none">Futa sahihi</button>
-<label class="upl">Pakia picha ya sahihi<input type="file" id="sf" accept="image/*" hidden></label>
+<div class="bar" style="justify-content:flex-start;margin:10px 0 0">
+<button class="sec" type="button" onclick="clearSig()" style="flex:none"><i class="bi bi-eraser-fill"></i> Futa sahihi</button>
+<label class="upl"><i class="bi bi-cloud-upload"></i> Pakia picha ya sahihi<input type="file" id="sf" accept="image/*" hidden></label>
 </div>
-<div id="sfmsg" style="font-size:12px;color:var(--p);margin-top:6px"></div>
-<div style="margin-top:12px"><label>Jina la muhusika aliyesaini *</label><input id="sn" placeholder="Yusuph Rashidi Seif"></div>
-<div style="margin-top:12px"><label>Maandishi ya chini ya ukurasa (footer)</label><input id="ft" placeholder="Yakiachwa wazi yatajazwa kiotomatiki"></div>
-</div>
-
-<div class="bar"><button class="pri" type="button" onclick="preview()">👁 Preview Invoice</button></div>
+<div id="sfmsg" class="fmsg"></div>
+<div style="margin-top:12px"><label><i class="bx bx-user-check"></i> Jina la muhusika aliyesaini *</label><input id="sn" placeholder="Yusuph Rashidi Seif"></div>
 </div>
 
-<div id="pv">
-<div class="bar" style="margin-top:0"><button class="sec" type="button" onclick="back()">← Rudi kuhariri</button><button class="pri" type="button" id="dl" onclick="download()">⬇ Download PDF</button></div>
-<div class="pvbox" id="pvbox"><div id="invoice"></div></div>
+<div class="bar">
+<button class="okbtn" type="button" onclick="saveInvoice(false)"><i class="fa-solid fa-floppy-disk"></i> Hifadhi Invoice</button>
+<button class="pri" type="button" onclick="preview()"><i class="fa-solid fa-eye"></i> Preview Invoice</button>
+</div>
+</section>
+
+<!-- ===== PREVIEW VIEW ===== -->
+<section id="pv" class="view">
+<div class="bar" style="margin-top:0">
+<button class="ghost" type="button" onclick="showView('home')"><i class="bi bi-house-door-fill"></i> Home</button>
+<button class="sec" type="button" onclick="back()"><i class="bi bi-arrow-left"></i> Rudi kuhariri</button>
+<button class="okbtn" type="button" onclick="saveInvoice(false)"><i class="fa-solid fa-floppy-disk"></i> Hifadhi Invoice</button>
+<button class="ghost" type="button" onclick="window.print()"><i class="bi bi-printer-fill"></i> Print</button>
+<button class="pri" type="button" id="dl" onclick="download()"><i class="bi bi-file-earmark-pdf-fill"></i> Download PDF</button>
+</div>
+<div class="card" id="tplbar" style="padding:14px">
+<h2 style="margin-bottom:10px"><i class="fa-solid fa-layer-group"></i> Badilisha Template (Live)</h2>
+<div class="tstrip" id="tstrip"></div>
+</div>
+<details class="card" id="colors" open><summary><i class="bi bi-palette-fill"></i> Rangi za Invoice (Colors)</summary>
+<div class="presets" id="presets"></div>
+<div class="grid" id="cgrid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
+<button class="sec" type="button" onclick="resetColors()" style="margin-top:12px"><i class="fa-solid fa-rotate-left"></i> Rudisha rangi za awali</button>
+</details>
+<div class="pvbox" id="pvbox"><div id="invoice" class="t1"></div></div>
+</section>
+
+<!-- ===== SAVED INVOICES VIEW ===== -->
+<section id="saved" class="view">
+<div class="sechd">
+<div><h3><i class="bx bx-bookmarks" style="color:var(--p)"></i> Invoice Zilizohifadhiwa</h3><p>Fungua, hariri, kagua, nakili au futa invoice za wateja wako.</p></div>
+<button class="pri" type="button" onclick="newFromSaved()" style="padding:10px 16px;font-size:13px"><i class="bi bi-plus-lg"></i> Invoice Mpya</button>
+</div>
+<div class="card" style="padding:14px">
+<div class="searchrow" style="margin-bottom:0">
+<div class="inp-ico"><i class="bx bx-search"></i><input id="sq" type="search" placeholder="Tafuta kwa jina la mteja, namba ya invoice, biashara au huduma..."></div>
+<button class="ghost" type="button" onclick="showView('home')" style="padding:10px 14px;font-size:13px"><i class="bi bi-arrow-left"></i> Rudi Home</button>
 </div>
 </div>
+<div class="slist" id="slist"></div>
+</section>
+
+<!-- ===== SETTINGS VIEW ===== -->
+<section id="settings" class="view">
+<div class="sechd">
+<div><h3><i class="bx bx-cog" style="color:var(--p)"></i> Mipangilio ya Biashara (Settings)</h3><p>Hifadhi taarifa zako mara moja; zitajazwa kiotomatiki kila unapotengeneza invoice mpya.</p></div>
+<button class="ghost" type="button" onclick="showView('home')" style="padding:10px 14px;font-size:13px"><i class="bi bi-arrow-left"></i> Rudi Home</button>
+</div>
+
+<div class="sinfo">
+<i class="bi bi-info-circle-fill"></i>
+<span>Taarifa utakazohifadhi hapa (biashara, logo, sarafu, njia za malipo, ujumbe wa chini na sahihi) zitaingizwa <b>kiotomatiki</b> kwenye fomu unapochagua template au kuanza invoice mpya.</span>
+</div>
+
+<div class="card"><h2><i class="bx bx-buildings hico"></i> Taarifa za Biashara Yako</h2>
+<div class="grid">
+<div><label><i class="fa-solid fa-store"></i> Jina la biashara</label><input id="s_bn" placeholder="Ibn Academy"></div>
+<div><label><i class="fa-solid fa-location-dot"></i> Anuani</label><input id="s_ba" placeholder="Chukwani - Zanzibar"></div>
+<div><label><i class="fa-solid fa-phone"></i> Simu</label><input id="s_bp" type="tel" placeholder="0652146418"></div>
+<div><label><i class="fa-solid fa-envelope"></i> Barua pepe</label><input id="s_be" type="email" placeholder="mfano@gmail.com"></div>
+<div><label><i class="fa-solid fa-globe"></i> Tovuti</label><input id="s_bw" placeholder="www.ibnstores.com"></div>
+<div>
+<label><i class="fa-solid fa-image"></i> Logo ya kawaida</label>
+<input type="file" id="s_lg" accept="image/*">
+<div id="s_lgprev"></div>
+</div>
+</div></div>
+
+<div class="card"><h2><i class="fa-solid fa-sliders hico"></i> Mipangilio ya Kawaida ya Invoice</h2>
+<div class="grid">
+<div><label><i class="fa-solid fa-coins"></i> Sarafu</label><input id="s_cu" value="TZS" placeholder="TZS"></div>
+<div><label><i class="fa-solid fa-briefcase"></i> Huduma ya kawaida</label><input id="s_sv" placeholder="Graphic design"></div>
+<div><label><i class="fa-solid fa-hashtag"></i> Kiambishi awali cha Namba (hiari)</label><input id="s_pfx" placeholder="IBN-"></div>
+<div><label><i class="bi bi-calendar-range"></i> Siku za mwisho kulipa (Due days)</label><input id="s_days" type="number" min="0" value="6"></div>
+<div><label><i class="fa-regular fa-comment-dots"></i> Ujumbe wa shukrani</label><input id="s_th" value="Thank you for your business."></div>
+<div><label><i class="bi bi-file-earmark-text"></i> Terms &amp; conditions / Notes</label><input id="s_tc" value="Thank you for your business."></div>
+<div style="grid-column:1/-1"><label><i class="bi bi-layout-text-window-reverse"></i> Footer ya kawaida</label><input id="s_ft" placeholder="Mfano: Ibn Academy · www.ibnstores.com"></div>
+</div></div>
+
+<div class="card"><h2><i class="bx bx-wallet hico"></i> Njia za Malipo za Kawaida</h2>
+<div id="s_pays"></div>
+<button class="sec" type="button" onclick="addSetPay()"><i class="bi bi-plus-circle-fill"></i> Ongeza njia ya malipo</button>
+</div>
+
+<div class="card"><h2><i class="fa-solid fa-signature hico"></i> Sahihi ya Kawaida</h2>
+<div class="grid" style="margin-bottom:12px">
+<div><label><i class="bx bx-user-check"></i> Jina la muhusika aliyesaini</label><input id="s_sn" placeholder="Yusuph Rashidi Seif"></div>
+</div>
+<label><i class="fa-solid fa-pen-nib"></i> Chora sahihi ya kawaida au pakia picha</label>
+<canvas id="s_sig" width="840" height="280"></canvas>
+<div class="bar" style="justify-content:flex-start;margin:10px 0 0">
+<button class="sec" type="button" onclick="clearSetSig()" style="flex:none"><i class="bi bi-eraser-fill"></i> Futa sahihi</button>
+<label class="upl"><i class="bi bi-cloud-upload"></i> Pakia picha ya sahihi<input type="file" id="s_sf" accept="image/*" hidden></label>
+</div>
+<div id="s_sfprev"></div>
+</div>
+
+<div class="bar">
+<button class="okbtn" type="button" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> Hifadhi Mipangilio</button>
+<button class="sec" type="button" onclick="applyDefaults(true,true);showView('ed')"><i class="fa-solid fa-wand-magic-sparkles"></i> Tumia kwenye Invoice</button>
+<button class="del" type="button" onclick="clearSettings()"><i class="bx bx-trash"></i> Futa Mipangilio</button>
+</div>
+</section>
+
+</div>
+<div id="toast"></div>
+<footer class="appft">Invoice Generator · Templates 8 za kitaalamu · Data zote zinahifadhiwa kwenye kifaa chako</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-let logoData='',sigUpload='',drawn=false;
+const FIDS=['bn','ba','bp','be','bw','no','d1','d2','sv','cu','cn','cp','ce','ca','th','tc','ft','sn'];
+let logoData='',sigUpload='',drawn=false,curTpl=1,editingId=null,toastTm=null;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 const fdate=v=>{if(!v)return'';const d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+const fts=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+function toast(msg,ico='bx bx-check-circle'){const el=$('toast');el.innerHTML=`<i class="${ico}"></i><span>${esc(msg)}</span>`;el.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>el.classList.remove('show'),2600)}
 
-// default dates
 $('d1').value=new Date().toISOString().slice(0,10);
 $('d2').value=new Date(Date.now()+6*864e5).toISOString().slice(0,10);
 
+// ---------- navigation ----------
+function showView(v){
+ document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===v));
+ $('nav-home').classList.toggle('on',v==='home');
+ $('nav-saved').classList.toggle('on',v==='saved');
+ $('nav-settings').classList.toggle('on',v==='settings');
+ if(v==='home'){renderRecent();updateSettingsBadge()}
+ if(v==='saved')renderSaved();
+ if(v==='settings')loadSettingsForm();
+ if(v==='pv')fit();
+ scrollTo(0,0);
+}
+
+// ---------- templates ----------
+const T={
+ 1:{
+  name:'Classic Purple',desc:'Header ya mviringo na rangi laini',p:'#6d28d9',key:'inv-colors',pk:['head','acc'],qr:84,
+  mini:'<div class="mini m1"><div class="mh"><i></i></div><div class="ml s"></div><div class="mtbl"></div><div class="md"></div></div>',
+  def:{head:'#ede9fe',acc:'#6d28d9',thbg:'#f3efff',line:'#c4b5fd',zebra:'#faf8ff',text:'#1e1b4b',muted:'#6b7280',totaltx:'#ffffff',bg:'#ffffff'},
+  presets:{'Purple':{head:'#ede9fe',acc:'#6d28d9',thbg:'#f3efff',line:'#c4b5fd',zebra:'#faf8ff',text:'#1e1b4b',muted:'#6b7280',totaltx:'#ffffff',bg:'#ffffff'},'Blue':{head:'#dbeafe',acc:'#1d4ed8',thbg:'#eff6ff',line:'#93c5fd',zebra:'#f8fbff',text:'#0f172a',muted:'#64748b'},'Green':{head:'#dcfce7',acc:'#15803d',thbg:'#f0fdf4',line:'#86efac',zebra:'#f7fef9',text:'#052e16',muted:'#4b5563'},'Red':{head:'#fee2e2',acc:'#b91c1c',thbg:'#fef2f2',line:'#fca5a5',zebra:'#fffafa',text:'#450a0a',muted:'#6b7280'},'Orange':{head:'#ffedd5',acc:'#c2410c',thbg:'#fff7ed',line:'#fdba74',zebra:'#fffbf5',text:'#431407',muted:'#78716c'},'Teal':{head:'#ccfbf1',acc:'#0f766e',thbg:'#f0fdfa',line:'#5eead4',zebra:'#f7fffd',text:'#042f2e',muted:'#64748b'},'Black & White':{head:'#e5e7eb',acc:'#111827',thbg:'#f3f4f6',line:'#d1d5db',zebra:'#f9fafb',text:'#111827',muted:'#6b7280'}},
+  cl:[['head','Mandharinyuma ya juu (header)'],['acc','Rangi kuu (Invoice, lebo, TOTAL DUE)'],['thbg','Kichwa cha jedwali'],['line','Mistari ya jedwali'],['zebra','Mstari wa pili wa jedwali'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['totaltx','Maandishi ya TOTAL DUE'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const contact=[$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
+   const foot=$('ft').value||[$('bn').value,contact].filter(Boolean).join(' · ');
+   const line=(k,v)=>v?`<tr><td>${k}</td><td style="font-weight:700;color:var(--c-text)">${esc(v)}</td></tr>`:'';
+   return`
+   <div class="top"><div class="l">${logoData?`<img class="logo" src="${logoData}">`:''}<b style="font-size:20px;color:var(--c-acc);display:block;margin-bottom:${logoData?14:22}px">${esc($('bn').value)}</b>${esc([$('ba').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join('\n'))}</div>
+   <div class="r"><b class="t">Invoice</b><b>No. ${esc($('no').value)}</b></div></div>
+   <div class="mid"><div><div class="sm">Bill To</div><b style="font-size:17px;display:block;margin:6px 0">${esc($('cn').value)}</b><div style="color:var(--c-muted);line-height:1.6;white-space:pre-line">${esc([$('ca').value,$('ce').value,$('cp').value].filter(Boolean).join('\n'))}</div></div>
+   <table class="meta">${line('Issue date',fdate($('d1').value))}${line('Due date',fdate($('d2').value))}${line('Service',$('sv').value)}</table>
+   <div class="qr"><div id="qrb"></div><br>Scan to verify</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="tot"><div class="row"><span>Subtotal</span><span>${fmt(sum)}</span></div>
+   <div class="due"><span style="font-size:12px;letter-spacing:.05em">TOTAL DUE</span><span><small>${cu}</small> <span class="n">${fmt(sum)}</span></span></div></div>
+   <div class="bot"><div><div class="sm" style="margin-bottom:8px">Payment Details</div>
+   ${P.length?`<table><tr style="font-size:10px;letter-spacing:.08em;text-transform:uppercase"><td style="color:var(--c-muted)">Method</td><td style="color:var(--c-muted)">Number</td><td style="color:var(--c-muted)">Name</td></tr>${P.map(p=>`<tr><td style="font-weight:700;color:var(--c-text)">${esc(p.k)}</td><td style="font-weight:700;color:var(--c-text)">${esc(p.n)}</td><td style="color:var(--c-muted)">${esc(p.v)}</td></tr>`).join('')}</table>`:''}
+   <p style="color:var(--c-muted);margin-top:18px">${esc($('th').value)}</p></div>
+   <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:70px"></div>'}<div class="ln"><b style="color:var(--c-text)">${esc($('sn').value)}</b></div></div></div>
+   <div class="foot"><span>${esc(foot)}</span><span></span></div>`;
+  }
+ },
+ 2:{
+  name:'Executive Split',desc:'Kijani & Navy yenye mikato ya kisasa',p:'#4d7c0f',key:'inv2-colors',pk:['head','acc'],qr:76,
+  mini:'<div class="mini m2"><div class="mh"><i></i><b></b></div><div class="ml m" style="margin-top:8px"></div><div class="mtbl"></div><div class="mb"><i></i><b></b></div></div>',
+  def:{head:'#232a38',headtx:'#ffffff',acc:'#7ab51d',ontx:'#ffffff',text:'#1f2937',muted:'#6b7280',zebra:'#f6f7f9',line:'#e5e7eb',bg:'#ffffff'},
+  presets:{'Green & Navy':{head:'#232a38',headtx:'#ffffff',acc:'#7ab51d',ontx:'#ffffff',text:'#1f2937',muted:'#6b7280',zebra:'#f6f7f9',line:'#e5e7eb',bg:'#ffffff'},'Blue':{head:'#0f2a4a',acc:'#2563eb'},'Purple':{head:'#2e1065',acc:'#7c3aed'},'Red':{head:'#3b0a0a',acc:'#dc2626'},'Orange':{head:'#3a2110',acc:'#ea580c'},'Teal':{head:'#0f2e2e',acc:'#0d9488'},'Black & White':{head:'#111827',acc:'#374151'}},
+  cl:[['head','Mandharinyuma ya juu (header)'],['headtx','Maandishi ya header'],['acc','Rangi kuu (kijani)'],['ontx','Maandishi juu ya rangi kuu'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['zebra','Mstari wa pili wa jedwali'],['line','Mistari ya jedwali'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const mrow=(k,v)=>v?`<tr><td class="ml">${k}</td><td class="mv">${esc(v)}</td></tr>`:'';
+   const cl=(k,v)=>v?`<div><b>${k}</b>${esc(v)}</div>`:'';
+   const ic=(k,v)=>v?`<div class="ic"><i>${k}</i><span>${esc(v)}</span></div>`:'';
+   return`
+   <div class="hd"><div class="lg">${logoData?`<div class="lgbox"><img src="${logoData}"></div>`:''}<div class="bname">${esc($('bn').value)}</div></div>
+    <div class="r"><div class="t">Invoice</div>
+    <table class="mt">${mrow('Invoice no.',$('no').value)}${mrow('Issue date',fdate($('d1').value))}${mrow('Due date',fdate($('d2').value))}${mrow('Service',$('sv').value)}</table></div></div>
+   <div class="s2">
+    <div class="s2a"><div class="lb">Invoice to:</div><div class="cname">${esc($('cn').value)}</div>
+     <div class="cl">${cl('P.',$('cp').value)}${cl('E.',$('ce').value)}${cl('A.',$('ca').value)}</div></div>
+    <div class="s2b">${P.length?`<div class="pt">Payment method</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
+    <div class="qr"><div id="qrb"></div><br>Scan to verify</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div><div class="ty">${esc($('th').value)}</div>${ic('P',$('bp').value)}${ic('@',$('be').value)}${ic('A',$('ba').value)}${ic('W',$('bw').value)}</div>
+    <div class="tot"><div class="row"><span>Subtotal</span><span>${fmt(sum)}</span></div>
+    <div class="due"><span style="font-size:12px">Total due:</span><span><small>${cu}</small> <span class="n">${fmt(sum)}</span></span></div></div></div>
+   <div class="s4"><div class="tc">${$('tc').value.trim()?`<b>Terms &amp; conditions</b>${esc($('tc').value)}`:''}</div>
+    <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:70px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   ${$('ft').value.trim()?`<div class="ft">${esc($('ft').value)}</div>`:''}
+   <div class="bl"></div><div class="br"></div>`;
+  }
+ },
+ 3:{
+  name:'Modern Charcoal',desc:'Minimalist ya visanduku safi',p:'#2b2c30',key:'inv3-colors',pk:['box','num'],qr:62,
+  mini:'<div class="mini m3"><div class="mh"><i></i></div><div class="mx"><i></i><b></b></div><div class="mtbl"></div><div class="md"></div></div>',
+  def:{box:'#2b2c30',boxtx:'#ffffff',title:'#1f2023',text:'#1f2023',muted:'#6b7280',num:'#6b7f99',line:'#e5e7eb',rule:'#9ca3af',bg:'#ffffff'},
+  presets:{'Charcoal':{box:'#2b2c30',boxtx:'#ffffff',title:'#1f2023',text:'#1f2023',muted:'#6b7280',num:'#6b7f99',line:'#e5e7eb',rule:'#9ca3af',bg:'#ffffff'},'Navy':{box:'#0f2a4a',title:'#0f2a4a',num:'#3b6ea8',rule:'#94a3b8'},'Green':{box:'#14532d',title:'#14532d',num:'#4d8a5f',rule:'#9ca3af'},'Purple':{box:'#3b0764',title:'#3b0764',num:'#7c5ab8',rule:'#a78bfa'},'Red':{box:'#7f1d1d',title:'#7f1d1d',num:'#b05a5a',rule:'#d1a3a3'},'Teal':{box:'#134e4a',title:'#134e4a',num:'#2f8a85',rule:'#8bbdb9'},'Orange':{box:'#9a3412',title:'#9a3412',num:'#c2793f',rule:'#e0b48f'}},
+  cl:[['box','Rangi ya visanduku vyeusi (box)'],['boxtx','Maandishi ndani ya box'],['title','Rangi ya neno INVOICE'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya Qty na Unit price'],['line','Mistari myepesi'],['rule','Mistari mizito ya jedwali'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const ln=v=>v?`<div>${esc(v)}</div>`:'';
+   const dl=(k,v)=>v?`<div>${k} : ${esc(v)}</div>`:'';
+   return`
+   <div class="top">${logoData?`<img src="${logoData}">`:'<span></span>'}<div class="t">Invoice</div></div>
+   <div class="s2">
+    <div class="pa"><div class="lb">Invoice from</div><div class="nm">${esc($('bn').value)}</div><div class="cl">${ln($('ba').value)}${ln($('bp').value)}${ln($('be').value)}${ln($('bw').value)}</div></div>
+    <div class="ar"><i class="fa-solid fa-arrow-right"></i></div>
+    <div class="pa"><div class="lb">Invoice to</div><div class="nm">${esc($('cn').value)}</div><div class="cl">${ln($('ca').value)}${ln($('cp').value)}${ln($('ce').value)}</div></div>
+    <div class="bx"><div><div class="bt">Invoice details</div><div class="bd">${dl('Number',$('no').value)}${dl('Issue date',fdate($('d1').value))}${dl('Due date',fdate($('d2').value))}${dl('Service',$('sv').value)}</div></div>
+     <div class="bto"><div class="bt">Total due</div><div class="am"><small>${cu}</small>${fmt(sum)}</div></div></div></div>
+   <table class="it"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div>${P.length?`<div class="pt">Payment method</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
+    <div class="tot"><div class="sub"><span>Subtotal</span><span>${fmt(sum)}</span></div><div class="tt"><span>TOTAL</span><span>${cu} ${fmt(sum)}</span></div></div></div>
+   <div class="s4"><div class="tb"><div><div class="a">${esc($('th').value)}</div><div class="b">${esc($('tc').value)}</div></div><div class="qr"><div id="qrb"></div><br>Scan to verify</div></div>
+    <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   ${$('ft').value.trim()?`<div class="ft">${esc($('ft').value)}</div>`:''}`;
+  }
+ },
+ 4:{
+  name:'Corporate Navy',desc:'Jedwali la fremu la kiofisi',p:'#13233f',key:'inv4-colors',pk:['navy','num'],qr:62,
+  mini:'<div class="mini m4"><div class="mh"><i></i></div><div class="ml m" style="margin-top:8px"></div><div class="mtbl"></div><div class="mb"></div></div>',
+  def:{navy:'#13233f',navytx:'#ffffff',box:'#ffffff',text:'#1a2233',muted:'#6b7280',num:'#7b8aa5',rule:'#9aa3b2',bg:'#fafafa'},
+  presets:{'Navy':{navy:'#13233f',navytx:'#ffffff',box:'#ffffff',text:'#1a2233',muted:'#6b7280',num:'#7b8aa5',rule:'#9aa3b2',bg:'#fafafa'},'Green':{navy:'#14532d',num:'#5b8f6d',rule:'#9fb5a8'},'Purple':{navy:'#3b0764',num:'#8466bb',rule:'#b3a3cf'},'Red':{navy:'#7f1d1d',num:'#b46a6a',rule:'#d1a8a8'},'Teal':{navy:'#134e4a',num:'#3f908b',rule:'#9bc2bf'},'Orange':{navy:'#9a3412',num:'#c98349',rule:'#e0bd9b'},'Black':{navy:'#111827',num:'#6b7280',rule:'#9ca3af'}},
+  cl:[['navy','Rangi kuu (band, jedwali, TOTAL DUE)'],['navytx','Maandishi juu ya rangi kuu'],['box','Kisanduku cha neno INVOICE'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya namba (Qty, Unit price)'],['rule','Mistari ya jedwali'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const cl=(k,v)=>v?`<div><b>${k}</b>${esc(v)}</div>`:'';
+   const mt=(k,v)=>v?`<div>${k} : ${esc(v)}</div>`:'';
+   const cd=(k,v)=>v?`<div class="bl"><b>${k} :</b> ${esc(v)}</div>`:'';
+   const foot=$('ft').value.trim()||[$('bn').value,$('bw').value].filter(Boolean).join(' · ');
+   return`
+   <div class="lgw">${logoData?`<img src="${logoData}">`:''}<div class="bn">${esc($('bn').value)}</div></div>
+   <div class="band"><span>Invoice</span></div>
+   <div class="s2">
+    <div class="to"><div class="h">Invoice to:</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${cl('P.',$('cp').value)}${cl('E.',$('ce').value)}${cl('A.',$('ca').value)}</div></div>
+    <div class="meta">${mt('Invoice No',$('no').value)}${mt('Date',fdate($('d1').value))}${mt('Due date',fdate($('d2').value))}${mt('Service',$('sv').value)}</div>
+    <div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   ${$('tc').value.trim()?`<div class="nt"><b>Notes</b>${esc($('tc').value)}</div>`:''}
+   <div class="s3"><div class="bk">${P.length?`<div class="sh">Bank account details</div>${P.map(p=>`<div class="bl"><b>${esc(p.k)} :</b> ${esc([p.n,p.v].filter(Boolean).join(' · '))}</div>`).join('')}`:''}</div>
+    <div class="rt"><div class="sub"><span>Subtotal</span><b>${fmt(sum)}</b></div><div class="due">Total due : ${fmt(sum)} ${cu}</div>
+    <div class="sh">Contact details</div>${cd('Phone No',$('bp').value)}${cd('Email',$('be').value)}${cd('Address',$('ba').value)}${cd('Website',$('bw').value)}</div></div>
+   <div class="s4"><div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   <div class="fo">${esc(foot)}</div>`;
+  }
+ },
+ 5:{
+  name:'Scarlet Curve',desc:'Nyekundu & giza yenye kona',p:'#e31e2b',key:'inv5-colors',pk:['acc','dark'],qr:50,
+  mini:'<div class="mini m5"><div class="mh"><i></i></div><div class="mtbl"></div><div class="mb"><i></i><b></b></div></div>',
+  def:{acc:'#e31e2b',dark:'#262b36',ontx:'#ffffff',text:'#1b1f2a',muted:'#6b7280',num:'#7b8aa5',line:'#e5e7eb',bg:'#ffffff'},
+  presets:{'Scarlet':{acc:'#e31e2b',dark:'#262b36',ontx:'#ffffff',text:'#1b1f2a',muted:'#6b7280',num:'#7b8aa5',line:'#e5e7eb',bg:'#ffffff'},'Blue':{acc:'#2563eb',dark:'#0f1f3d',num:'#6f86ad'},'Green':{acc:'#16a34a',dark:'#0f2a1b',num:'#6b8f7a'},'Purple':{acc:'#7c3aed',dark:'#1e1038',num:'#8a7bb0'},'Orange':{acc:'#ea580c',dark:'#2a1a10',num:'#a08470'},'Teal':{acc:'#0d9488',dark:'#0f2a2a',num:'#6f9a98'},'Mono':{acc:'#374151',dark:'#111827',num:'#6b7280'}},
+  cl:[['acc','Rangi kuu (nyekundu)'],['dark','Rangi ya pili (giza)'],['ontx','Maandishi juu ya rangi kuu'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya namba (Qty, lebo)'],['line','Mistari ya jedwali'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const cl=(k,v)=>v?`<div><b>${k}</b>${esc(v)}</div>`:'';
+   const mrow=(k,v)=>v?`<tr><td class="ml">${k}</td><td class="mv">${esc(v)}</td></tr>`:'';
+   const ct=(k,v)=>v?`<span><b>${k}</b>${esc(v)}</span>`:'';
+   return`
+   <div class="rb"><div class="ci">${ct('P',$('bp').value)}${ct('@',$('be').value)}${ct('A',$('ba').value)}${ct('W',$('bw').value)}</div></div>
+   <div class="db">${logoData?`<div class="lgbox"><img src="${logoData}"></div>`:''}<div class="bn">${esc($('bn').value)}</div></div>
+   <div class="sp"></div>
+   <div class="s2">
+    <div class="to"><div class="lb">Invoice to:</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${cl('P.',$('cp').value)}${cl('E.',$('ce').value)}${cl('A.',$('ca').value)}</div></div>
+    <div class="rr"><div class="t">Invoice</div>
+     <table class="mt">${mrow('Invoice no.',$('no').value)}${mrow('Issue date',fdate($('d1').value))}${mrow('Due date',fdate($('d2').value))}${mrow('Service',$('sv').value)}</table>
+     ${P.length?`<div class="pmb"><div class="pt">Payment method</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}</div>`:''}</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div class="lf"><div class="th">${esc($('th').value)}</div>${$('tc').value.trim()?`<div class="tl">Terms &amp; conditions:</div><div class="tx">${esc($('tc').value)}</div>`:''}</div>
+    <div class="rt"><div class="sub"><span>Subtotal</span><b>${fmt(sum)}</b></div><div class="due"><span style="font-size:12px">Total due:</span><span><small>${cu}</small><span class="n">${fmt(sum)}</span></span></div></div></div>
+   <div class="s4"><div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div>
+    <div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div>
+   ${$('ft').value.trim()?`<div class="ft">${esc($('ft').value)}</div>`:''}
+   <div class="bl"></div><div class="br"></div>`;
+  }
+ },
+ 6:{
+  name:'Bold Red & Black',desc:'Kichwa cha blok chenye nguvu',p:'#d9141a',key:'inv6-colors',pk:['acc','dark'],qr:56,
+  mini:'<div class="mini m6"><div class="mh"><i></i></div><div class="mtbl"></div><div class="mb"></div></div>',
+  def:{acc:'#d9141a',dark:'#1c1c1e',ontx:'#ffffff',text:'#16181d',muted:'#6b7280',num:'#6b7c99',line:'#e5e7eb',col1:'#efefef',col2:'#e3e3e3',bg:'#ffffff'},
+  presets:{'Red & Black':{acc:'#d9141a',dark:'#1c1c1e',ontx:'#ffffff',text:'#16181d',muted:'#6b7280',num:'#6b7c99',line:'#e5e7eb',col1:'#efefef',col2:'#e3e3e3',bg:'#ffffff'},'Blue':{acc:'#1d4ed8',dark:'#0f172a'},'Green':{acc:'#15803d',dark:'#0f1f16'},'Purple':{acc:'#7c3aed',dark:'#1c1030'},'Orange':{acc:'#ea580c',dark:'#1f1a14'},'Teal':{acc:'#0d9488',dark:'#0f1f1f'},'Gray':{acc:'#374151',dark:'#111827'}},
+  cl:[['acc','Rangi kuu (nyekundu)'],['dark','Rangi ya header (nyeusi)'],['ontx','Maandishi juu ya rangi kuu'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya lebo na namba'],['line','Mistari ya jedwali'],['col1','Kivuli cha safu (Qty, footer)'],['col2','Kivuli cha Amount na Grand total'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const cl=(k,v)=>v?`<div><b>${k}</b>${esc(v)}</div>`:'';
+   const mrow=(k,v)=>v?`<tr><td class="ml">${k}</td><td class="mv">${esc(v)}</td></tr>`:'';
+   const ln=v=>v?`<div>${esc(v)}</div>`:'';
+   return`
+   <div class="hd"><div class="hl">${logoData?`<div class="lgbox"><img src="${logoData}"></div>`:''}<div class="bn">${esc($('bn').value)}</div></div>
+    <div class="rd">Invoice</div></div>
+   <div class="cr"><div>${ln($('bp').value)}${ln($('be').value)}</div><div>${ln($('ba').value)}${ln($('bw').value)}</div></div>
+   <div class="s2">
+    <div class="to"><div class="lb">Invoice to</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${cl('P.',$('cp').value)}${cl('E.',$('ce').value)}${cl('A.',$('ca').value)}</div></div>
+    <div class="rg"><table class="mt">${mrow('Invoice No',$('no').value)}${mrow('Issue date',fdate($('d1').value))}${mrow('Due date',fdate($('d2').value))}${mrow('Service',$('sv').value)}</table>
+     <div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div>${P.length?`<div class="pt">Payment method :</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
+    <div class="rt"><div class="sub"><span>Subtotal</span><b>${fmt(sum)}</b></div><div class="gt"><span>Grand total</span><span><small>${cu}</small><span class="n">${fmt(sum)}</span></span></div></div></div>
+   <div class="s4"><div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   <div class="fb">${$('tc').value.trim()?'<div class="tch">Terms &amp; conditions:</div>':''}
+    <div class="bd"><div class="l">${esc($('tc').value)}</div><div class="r">${esc($('th').value)}${$('ft').value.trim()?`<br>${esc($('ft').value)}`:''}</div></div></div>`;
+  }
+ },
+ 7:{
+  name:'Sky Minimal',desc:'Bluu safi yenye ribbon chini',p:'#0e90d9',key:'inv7-colors',pk:['acc','dark'],qr:56,
+  mini:'<div class="mini m7"><div class="mh"><i></i></div><div class="mtbl"></div><div class="mb"><i></i></div></div>',
+  def:{acc:'#0e90d9',dark:'#1a3a94',ontx:'#ffffff',text:'#1c2537',muted:'#6b7280',num:'#7f8aa3',row:'#f3f5f8',row2:'#e8ebf0',note:'#e3f3fb',line:'#d7dde6',bg:'#ffffff'},
+  presets:{'Sky':{acc:'#0e90d9',dark:'#1a3a94',ontx:'#ffffff',text:'#1c2537',muted:'#6b7280',num:'#7f8aa3',row:'#f3f5f8',row2:'#e8ebf0',note:'#e3f3fb',line:'#d7dde6',bg:'#ffffff'},'Green':{acc:'#16a34a',dark:'#14532d',note:'#e3f6ea'},'Red':{acc:'#dc2626',dark:'#7f1d1d',note:'#fde8e8'},'Purple':{acc:'#7c3aed',dark:'#3b0764',note:'#efe7fd'},'Orange':{acc:'#ea580c',dark:'#7c2d12',note:'#ffeedd'},'Teal':{acc:'#0d9488',dark:'#134e4a',note:'#dcf5f2'},'Gray':{acc:'#374151',dark:'#111827',note:'#eceff3'}},
+  cl:[['acc','Rangi kuu (bluu)'],['dark','Rangi ya bandi ya chini'],['ontx','Maandishi juu ya rangi kuu'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya lebo na namba'],['row','Rangi ya safu za jedwali'],['row2','Kivuli cha Qty na Total'],['note','Kisanduku cha Terms'],['line','Mistari'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const cl=(k,v)=>v?`<div><b>${k}</b>${esc(v)}</div>`:'';
+   const ci=v=>v?`<div>${esc(v)}</div>`:'';
+   const dr=(k,v)=>v?`<tr><td>${k}</td><td>${esc(v)}</td></tr>`:'';
+   return`
+   <div class="top"><div class="lgw">${logoData?`<img src="${logoData}">`:''}<div class="bn">${esc($('bn').value)}</div></div>
+    <div class="ct">${ci($('ba').value)}${ci($('bp').value)}${ci($('be').value)}${ci($('bw').value)}</div></div>
+   <div class="ti"><span>Invoice</span></div>
+   <div class="s2">
+    <div class="to"><div class="lb">Invoice to</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${cl('P.',$('cp').value)}${cl('E.',$('ce').value)}${cl('A.',$('ca').value)}</div></div>
+    <table class="dt"><tr class="tdue"><td>Total due</td><td>${cu} ${fmt(sum)}</td></tr>${dr('Issue date',fdate($('d1').value))}${dr('Due date',fdate($('d2').value))}${dr('Service',$('sv').value)}${dr('Invoice no',$('no').value)}</table></div>
+   <table class="it"><thead><tr><th>SL.</th><th>ITEM DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>TOTAL</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div>${P.length?`<div class="pt">Payment details</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
+    <div class="rt"><div class="sub"><span>Subtotal</span><span>${fmt(sum)}</span></div><div class="due"><span>Total due</span><span><small>${cu}</small><span class="n">${fmt(sum)}</span></span></div></div></div>
+   <div class="s4"><div class="lf">${$('tc').value.trim()?`<div class="tb"><div class="h">Terms &amp; conditions</div><div class="x">${esc($('tc').value)}</div></div>`:''}<div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div>
+    <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   ${$('ft').value.trim()?`<div class="ft">${esc($('ft').value)}</div>`:''}
+   <div class="bt">${esc($('th').value)}</div><div class="rbn"></div>`;
+  }
+ },
+ 8:{
+  name:'Indigo Banner',desc:'Hero header pana ya biashara',p:'#3f4a8f',key:'inv8-colors',pk:['acc','dark'],qr:62,
+  mini:'<div class="mini m8"><div class="mh"><i></i></div><div class="mtbl"></div><div class="md"></div></div>',
+  def:{acc:'#3f4a8f',dark:'#1f2342',ontx:'#ffffff',text:'#1e2235',muted:'#6b7280',num:'#8a93ad',line:'#e8eaf0',bg:'#ffffff'},
+  presets:{'Indigo':{acc:'#3f4a8f',dark:'#1f2342',ontx:'#ffffff',text:'#1e2235',muted:'#6b7280',num:'#8a93ad',line:'#e8eaf0',bg:'#ffffff'},'Navy':{acc:'#1e3a8a',dark:'#0f172a',num:'#7e8fb5'},'Green':{acc:'#166534',dark:'#0f2a1b',num:'#7fa08b'},'Red':{acc:'#b91c1c',dark:'#3b0a0a',num:'#b58a8a'},'Purple':{acc:'#6d28d9',dark:'#2e1065',num:'#9a8bc0'},'Teal':{acc:'#0f766e',dark:'#0f2e2e',num:'#7fa7a4'},'Black':{acc:'#1f2937',dark:'#030712',num:'#8b929e'}},
+  cl:[['acc','Rangi kuu (header, jedwali)'],['dark','Rangi ya mstari wa kichwa cha jedwali'],['ontx','Maandishi juu ya rangi kuu'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya namba (#, Qty)'],['line','Mistari myepesi'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const ln=v=>v?`<div>${esc(v)}</div>`:'';
+   const dr=(k,v)=>v?`<tr><td>${k}</td><td>${esc(v)}</td></tr>`:'';
+   const foot=$('ft').value.trim()||[$('bn').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
+   return`
+   <div class="hd">
+    <div class="h1">${logoData?`<div class="lgbox"><img src="${logoData}"></div>`:''}<div class="bn">${esc($('bn').value)}</div><div class="dots"></div></div>
+    <div class="h2"><div class="sv">${esc($('sv').value)}</div>
+     <div class="bt"><div class="lb">Bill to</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${ln($('ca').value)}${ln($('ce').value)}${ln($('cp').value)}</div></div>
+     <div class="ti">Invoice</div></div>
+    <div class="tri"></div></div>
+   <div class="s2"><table class="dt">${dr('Issue date',fdate($('d1').value))}${dr('Due date',fdate($('d2').value))}${dr('Service',$('sv').value)}</table>
+    <div class="rg"><div class="no">Invoice no: ${esc($('no').value)}</div><div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>TOTAL</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="s3"><div class="td2"><div class="td1">Total due</div><div><small>${cu}</small><span class="big">${fmt(sum)}</span></div></div>
+    <div><div class="tr"><span>Subtotal:</span><span>${fmt(sum)}</span></div><div class="tr g"><span>Grand total:</span><span>${fmt(sum)}</span></div></div></div>
+   <div class="s4"><div class="pc">${P.length?`<div class="sh">Payment details</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
+    <div class="tc"><div class="sh">Terms &amp; notes</div><div class="tx">${esc($('tc').value)}</div>
+     <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div></div>
+   <div class="fo">${esc(foot)}</div>`;
+  }
+ }
+};
+
 // ---------- items ----------
-function addItem(){
+function addItem(d='',q=1,u=0){
  const el=document.createElement('div');el.className='item';
- el.innerHTML=`<div><label class="lb">Kipengele</label><input class="ds" placeholder="Poster"></div>
- <div><label>Idadi</label><input class="qt" type="number" min="0" inputmode="decimal" value="1"></div>
- <div><label>Bei ya kimoja</label><input class="up" type="number" min="0" inputmode="decimal" value="0"></div>
+ el.innerHTML=`<div><label class="lb2">Kipengele</label><input class="ds" placeholder="Poster"></div>
+ <div><label>Idadi</label><input class="qt" type="number" min="0" inputmode="decimal" value="${q}"></div>
+ <div><label>Bei ya kimoja</label><input class="up" type="number" min="0" inputmode="decimal" value="${u}"></div>
  <div class="amt">0</div>
- <button class="del" type="button" title="Futa">✕</button>`;
+ <button class="del" type="button" title="Futa"><i class="fa-solid fa-xmark"></i></button>`;
+ el.querySelector('.ds').value=d;
  el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
  el.querySelector('.del').addEventListener('click',()=>{el.remove();calc()});
  $('items').appendChild(el);calc();
@@ -162,7 +1100,7 @@ function addItem(){
 function calc(){
  let s=0;
  document.querySelectorAll('.item').forEach((e,i)=>{
-  e.querySelector('.lb').textContent='Kipengele '+(i+1)+' - Maelezo';
+  e.querySelector('.lb2').textContent='Kipengele '+(i+1)+' - Maelezo';
   const a=(+e.querySelector('.qt').value||0)*(+e.querySelector('.up').value||0);
   e.querySelector('.amt').textContent=fmt(a);s+=a;
  });
@@ -176,12 +1114,13 @@ function rows(){
 }
 
 // ---------- payments ----------
-function addPay(){
+function addPay(k='',n='',v=''){
  const el=document.createElement('div');el.className='pay';
  el.innerHTML=`<div><label>Njia ya malipo</label><input class="pk" placeholder="Bank / Mtandao wa simu / Lipa"></div>
  <div><label>Namba</label><input class="pn" placeholder="0152791475200"></div>
  <div><label>Jina linalotoka</label><input class="pv" placeholder="Yusuph Rashidi Seif"></div>
- <button class="del" type="button" title="Futa">✕</button>`;
+ <button class="del" type="button" title="Futa"><i class="fa-solid fa-xmark"></i></button>`;
+ el.querySelector('.pk').value=k;el.querySelector('.pn').value=n;el.querySelector('.pv').value=v;
  el.querySelector('.del').addEventListener('click',()=>el.remove());
  $('pays').appendChild(el);
 }
@@ -191,8 +1130,8 @@ function pays(){
 
 // ---------- files ----------
 function readFile(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-$('lg').addEventListener('change',e=>readFile(e.target.files[0],d=>{logoData=d}));
-$('sf').addEventListener('change',e=>readFile(e.target.files[0],d=>{sigUpload=d;clearCanvas();$('sfmsg').textContent='✓ Picha ya sahihi imepakiwa'}));
+$('lg').addEventListener('change',e=>readFile(e.target.files[0],d=>{logoData=d;$('lgmsg').innerHTML='<i class="bx bx-check-circle"></i> Logo imepakiwa'}));
+$('sf').addEventListener('change',e=>readFile(e.target.files[0],d=>{sigUpload=d;clearCanvas();$('sfmsg').innerHTML='<i class="bx bx-check-circle"></i> Picha ya sahihi imepakiwa'}));
 
 // ---------- signature pad ----------
 const cv=$('sig'),cx=cv.getContext('2d');
@@ -212,40 +1151,277 @@ cv.addEventListener('pointermove',e=>{
 function clearCanvas(){cx.clearRect(0,0,cv.width,cv.height);cx.beginPath();drawn=false}
 function clearSig(){clearCanvas();sigUpload='';$('sfmsg').textContent='';$('sf').value=''}
 
-// ---------- invoice ----------
-function build(){
- const R=rows(),sum=R.reduce((s,r)=>s+r.a,0),cu=esc($('cu').value||'TZS');
- const sig=drawn?cv.toDataURL('image/png'):sigUpload;
- const contact=[$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
- const foot=$('ft').value||[$('bn').value,contact].filter(Boolean).join(' · ');
- const line=(k,v)=>v?`<tr><td>${k}</td><td style="font-weight:700;color:#1e1b4b">${esc(v)}</td></tr>`:'';
- const P=pays();
- $('invoice').innerHTML=`
- <div class="top"><div class="l">${logoData?`<img class="logo" src="${logoData}">`:''}<b style="font-size:20px;color:#6d28d9;display:block;margin-bottom:${logoData?14:22}px">${esc($('bn').value)}</b>${esc([$('ba').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join('\n'))}</div>
- <div class="r"><b class="t">Invoice</b><b>No. ${esc($('no').value)}</b></div></div>
- <div class="mid"><div><div class="sm">Bill To</div><b style="font-size:17px;display:block;margin:6px 0">${esc($('cn').value)}</b><div style="color:#6b7280;line-height:1.6;white-space:pre-line">${esc([$('ca').value,$('ce').value,$('cp').value].filter(Boolean).join('\n'))}</div></div>
- <table class="meta">${line('Issue date',fdate($('d1').value))}${line('Due date',fdate($('d2').value))}${line('Service',$('sv').value)}</table>
- <div class="qr"><div id="qrb"></div><br>Scan to verify</div></div>
- <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
- ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
- <div class="tot"><div class="row"><span>Subtotal</span><span>${fmt(sum)}</span></div>
- <div class="due"><span style="font-size:12px;letter-spacing:.05em">TOTAL DUE</span><span><small>${cu}</small> <span class="n">${fmt(sum)}</span></span></div></div>
- <div class="bot"><div><div class="sm" style="margin-bottom:8px">Payment Details</div>
- ${P.length?`<table><tr style="font-size:10px;letter-spacing:.08em;text-transform:uppercase"><td style="color:#9ca3af">Method</td><td style="color:#9ca3af">Number</td><td style="color:#9ca3af">Name</td></tr>${P.map(p=>`<tr><td style="font-weight:700;color:#1e1b4b">${esc(p.k)}</td><td style="font-weight:700;color:#1e1b4b">${esc(p.n)}</td><td style="color:#4b5563">${esc(p.v)}</td></tr>`).join('')}</table>`:''}
- <p style="color:#6b7280;margin-top:18px">${esc($('th').value)}</p></div>
- <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:70px"></div>'}<div class="ln"><b style="color:#1e1b4b">${esc($('sn').value)}</b></div></div></div>
- <div class="foot"><span>${esc(foot)}</span><span></span></div>`;
- try{new QRCode($('qrb'),{text:`Invoice ${$('no').value}\n${$('bn').value}\nMteja: ${$('cn').value}\nTotal: ${$('cu').value||'TZS'} ${fmt(sum)}\nDue: ${$('d2').value}`,width:84,height:84,colorDark:'#1e1b4b'})}catch(_){}
+// ---------- settings (auto-populate) ----------
+let sLogo='',sSigUpload='',sDrawn=false;
+const scv=$('s_sig'),scx=scv.getContext('2d');
+scx.lineWidth=5;scx.lineCap='round';scx.lineJoin='round';scx.strokeStyle='#1e1b4b';
+let sdr=false;
+function spos(e){const r=scv.getBoundingClientRect();return{x:(e.clientX-r.left)*scv.width/r.width,y:(e.clientY-r.top)*scv.height/r.height}}
+scv.addEventListener('pointerdown',e=>{
+ e.preventDefault();sdr=true;sDrawn=true;sSigUpload='';renderSetSigPrev();
+ const p=spos(e);scx.beginPath();scx.moveTo(p.x,p.y);scx.lineTo(p.x+.1,p.y+.1);scx.stroke();scx.beginPath();scx.moveTo(p.x,p.y);
+ try{scv.setPointerCapture(e.pointerId)}catch(_){}
+});
+scv.addEventListener('pointermove',e=>{
+ if(!sdr)return;e.preventDefault();
+ const p=spos(e);scx.lineTo(p.x,p.y);scx.stroke();scx.beginPath();scx.moveTo(p.x,p.y);
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>scv.addEventListener(t,()=>{sdr=false}));
+function clearSetCanvas(){scx.clearRect(0,0,scv.width,scv.height);scx.beginPath();sDrawn=false}
+function clearSetSig(){clearSetCanvas();sSigUpload='';$('s_sf').value='';renderSetSigPrev()}
+function renderSetLogoPrev(){
+ $('s_lgprev').innerHTML=sLogo?`<div class="slogo-prev"><img src="${sLogo}"><button class="del" type="button" style="padding:6px 9px" onclick="sLogo='';$('s_lg').value='';renderSetLogoPrev()" title="Ondoa logo"><i class="bx bx-trash"></i></button></div>`:'';
+}
+function renderSetSigPrev(){
+ $('s_sfprev').innerHTML=sSigUpload?`<div class="sig-prev"><img src="${sSigUpload}"><button class="del" type="button" style="padding:6px 9px" onclick="sSigUpload='';$('s_sf').value='';renderSetSigPrev()" title="Ondoa sahihi"><i class="bx bx-trash"></i></button></div>`:'';
+}
+$('s_lg').addEventListener('change',e=>readFile(e.target.files[0],d=>{sLogo=d;renderSetLogoPrev()}));
+$('s_sf').addEventListener('change',e=>readFile(e.target.files[0],d=>{sSigUpload=d;clearSetCanvas();renderSetSigPrev()}));
+
+function addSetPay(k='',n='',v=''){
+ const el=document.createElement('div');el.className='spay';
+ el.innerHTML=`<div><label>Njia ya malipo</label><input class="spk" placeholder="Bank / Mtandao wa simu / Lipa"></div>
+ <div><label>Namba</label><input class="spn" placeholder="0152791475200"></div>
+ <div><label>Jina linalotoka</label><input class="spv" placeholder="Yusuph Rashidi Seif"></div>
+ <button class="del" type="button" title="Futa"><i class="fa-solid fa-xmark"></i></button>`;
+ el.querySelector('.spk').value=k;el.querySelector('.spn').value=n;el.querySelector('.spv').value=v;
+ el.querySelector('.del').addEventListener('click',()=>el.remove());
+ $('s_pays').appendChild(el);
+}
+function getSettings(){
+ try{const o=JSON.parse(localStorage.getItem('inv-settings')||'null');return o&&typeof o==='object'?o:null}catch(_){return null}
+}
+function hasSettings(s){
+ return !!(s&&(s.bn||s.ba||s.bp||s.be||s.bw||s.sv||s.pfx||s.ft||s.sn||s.logoData||s.sigData||(s.pays&&s.pays.some(p=>p.k||p.n||p.v))));
+}
+function updateSettingsBadge(){
+ const el=$('homestatus'),s=getSettings();
+ if(hasSettings(s)){
+  el.className='sstatus';
+  el.innerHTML=`<i class="bx bx-check-circle"></i><span>Settings: ${esc(s.bn||'Zimehifadhiwa')}</span>`;
+ }else{
+  el.className='sstatus off';
+  el.innerHTML='<i class="bx bx-cog"></i><span>Settings hazijajazwa</span>';
+ }
+}
+function genInvNo(pfx){
+ if(!pfx)return'';
+ const d=new Date(),yy=String(d.getFullYear()).slice(-2),mm=String(d.getMonth()+1).padStart(2,'0');
+ const n=String(getSaved().length+1).padStart(4,'0');
+ return pfx+yy+mm+'-'+n;
+}
+function loadSettingsForm(){
+ const s=getSettings()||{};
+ $('s_bn').value=s.bn||'';$('s_ba').value=s.ba||'';$('s_bp').value=s.bp||'';$('s_be').value=s.be||'';$('s_bw').value=s.bw||'';
+ $('s_cu').value=s.cu||'TZS';$('s_sv').value=s.sv||'';$('s_pfx').value=s.pfx||'';
+ $('s_days').value=s.days!==undefined&&s.days!==''?s.days:6;
+ $('s_th').value=s.th!==undefined?s.th:'Thank you for your business.';
+ $('s_tc').value=s.tc!==undefined?s.tc:'Thank you for your business.';
+ $('s_ft').value=s.ft||'';$('s_sn').value=s.sn||'';
+ sLogo=s.logoData||'';$('s_lg').value='';renderSetLogoPrev();
+ clearSetCanvas();sSigUpload=s.sigData||'';$('s_sf').value='';renderSetSigPrev();
+ $('s_pays').innerHTML='';
+ (s.pays&&s.pays.length?s.pays:[{k:'',n:'',v:''}]).forEach(p=>addSetPay(p.k,p.n,p.v));
+}
+function saveSettings(){
+ const sig=sDrawn?scv.toDataURL('image/png'):sSigUpload;
+ const s={
+  bn:$('s_bn').value.trim(),ba:$('s_ba').value.trim(),bp:$('s_bp').value.trim(),be:$('s_be').value.trim(),bw:$('s_bw').value.trim(),
+  cu:$('s_cu').value.trim()||'TZS',sv:$('s_sv').value.trim(),pfx:$('s_pfx').value.trim(),
+  days:Math.max(0,parseInt($('s_days').value,10)||0),
+  th:$('s_th').value,tc:$('s_tc').value,ft:$('s_ft').value,sn:$('s_sn').value.trim(),
+  logoData:sLogo||'',sigData:sig||'',
+  pays:[...document.querySelectorAll('.spay')].map(e=>({k:e.querySelector('.spk').value.trim(),n:e.querySelector('.spn').value.trim(),v:e.querySelector('.spv').value.trim()})).filter(p=>p.k||p.n||p.v)
+ };
+ try{localStorage.setItem('inv-settings',JSON.stringify(s))}
+ catch(e){alert('Hifadhi imejaa kwenye kifaa (localStorage). Punguza ukubwa wa logo au sahihi kisha jaribu tena.');return}
+ sSigUpload=s.sigData;clearSetCanvas();renderSetSigPrev();
+ updateSettingsBadge();
+ if(!editingId)applyDefaults(true,false);
+ toast('Mipangilio imehifadhiwa na itawekwa kiotomatiki','bx bx-check-circle');
+}
+function clearSettings(){
+ if(!confirm('Je, una uhakika unataka kufuta mipangilio yote uliyohifadhi?'))return;
+ try{localStorage.removeItem('inv-settings')}catch(_){}
+ loadSettingsForm();updateSettingsBadge();
+ toast('Mipangilio imefutwa','bx bx-trash');
+}
+function applyDefaults(force,notify){
+ const s=getSettings();
+ if(!s){if(notify)toast('Bado haujahifadhi mipangilio kwenye Settings','bi bi-info-circle');return}
+ const put=(id,val)=>{if(val!==undefined&&val!==null&&val!==''&&(force||!$(id).value.trim()))$(id).value=val};
+ put('bn',s.bn);put('ba',s.ba);put('bp',s.bp);put('be',s.be);put('bw',s.bw);
+ put('cu',s.cu);put('sv',s.sv);put('ft',s.ft);put('sn',s.sn);
+ if(s.th!==undefined&&(force||!$('th').value.trim()))$('th').value=s.th;
+ if(s.tc!==undefined&&(force||!$('tc').value.trim()))$('tc').value=s.tc;
+ if(s.pfx&&(force||!$('no').value.trim()))$('no').value=genInvNo(s.pfx);
+ if(s.days!==undefined&&$('d1').value){
+  const base=new Date($('d1').value+'T00:00:00').getTime();
+  if(!isNaN(base))$('d2').value=new Date(base+(+s.days||0)*864e5).toISOString().slice(0,10);
+ }
+ if(s.logoData&&(force||!logoData)){logoData=s.logoData;$('lgmsg').innerHTML='<i class="bx bx-check-circle"></i> Logo kutoka Settings imepakiwa'}
+ if(s.sigData&&(force||(!drawn&&!sigUpload))){clearCanvas();sigUpload=s.sigData;$('sfmsg').innerHTML='<i class="bx bx-check-circle"></i> Sahihi kutoka Settings imepakiwa'}
+ const curPays=pays();
+ if(s.pays&&s.pays.length&&(force||!curPays.length)){
+  $('pays').innerHTML='';s.pays.forEach(p=>addPay(p.k,p.n,p.v));
+ }
+ if(notify)toast('Taarifa kutoka Settings zimejazwa','fa-solid fa-sliders');
 }
 
-// scale invoice to fit any screen
+// ---------- demo, reset & edit state ----------
+function updateEditNote(){
+ const n=$('editnote');
+ if(!editingId){n.classList.remove('show');return}
+ const rec=getSaved().find(x=>x.id===editingId);
+ if(!rec){editingId=null;n.classList.remove('show');return}
+ $('editnotetxt').innerHTML=`<i class="bx bx-edit-alt"></i> Unahariri invoice iliyohifadhiwa: <b>${esc(rec.fields.no||'Bila namba')}</b> — ${esc(rec.fields.cn||'Mteja')}`;
+ n.classList.add('show');
+}
+function fillDemo(){
+ $('bn').value='Ibn Academy';$('ba').value='Chukwani - Zanzibar';$('bp').value='0652146418';$('be').value='mfano@gmail.com';$('bw').value='www.ibnstores.com';
+ $('no').value='IBN-2610-0001';$('sv').value='Graphic design';$('cu').value='TZS';
+ $('cn').value='Joha Mkima';$('cp').value='0652146419';$('ce').value='mteja@gmail.com';$('ca').value='Mbezi - Dar es salaam';
+ $('items').innerHTML='';addItem('Poster Design',2,25000);addItem('Business Card',1,35000);addItem('Social Media Flyer',3,15000);
+ $('pays').innerHTML='';addPay('Bank','0152791475200','Yusuph Rashidi Seif');addPay('Lipa Namba','55667788','Ibn Academy');
+ $('th').value='Thank you for your business.';$('tc').value='Thank you for your business.';$('ft').value='';
+ $('sn').value='Yusuph Rashidi Seif';
+ toast('Taarifa za mfano zimejazwa','fa-solid fa-wand-magic-sparkles');
+}
+function resetForm(){
+ editingId=null;updateEditNote();
+ ['bn','ba','bp','be','bw','no','sv','cn','cp','ce','ca','ft','sn'].forEach(id=>$(id).value='');
+ $('d1').value=new Date().toISOString().slice(0,10);
+ $('d2').value=new Date(Date.now()+6*864e5).toISOString().slice(0,10);
+ $('cu').value='TZS';$('th').value='Thank you for your business.';$('tc').value='Thank you for your business.';
+ $('lg').value='';logoData='';$('lgmsg').innerHTML='';clearSig();
+ $('items').innerHTML='';addItem();
+ $('pays').innerHTML='';addPay();
+ applyDefaults(true,false);
+}
+function newFromSaved(){resetForm();showView('home')}
+
+// ---------- save / load client invoices ----------
+function getSaved(){
+ try{const a=JSON.parse(localStorage.getItem('inv-saved')||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}
+}
+function setSaved(a){
+ try{localStorage.setItem('inv-saved',JSON.stringify(a));updateCounts();return true}
+ catch(e){alert('Hifadhi imejaa kwenye kifaa (localStorage). Jaribu kupunguza ukubwa wa logo/sahihi au futa invoice za zamani.');return false}
+}
+function updateCounts(){
+ const n=getSaved().length;
+ $('navcnt').textContent=n;$('herocnt').textContent=n;
+}
+function saveInvoice(forceNew){
+ if(!$('cn').value.trim()&&!$('no').value.trim()){
+  alert('Jaza angalau jina la mteja au namba ya invoice kabla ya kuhifadhi.');return;
+ }
+ const list=getSaved(),fields={};
+ FIDS.forEach(id=>fields[id]=$(id).value);
+ const sig=drawn?cv.toDataURL('image/png'):sigUpload;
+ const sum=rows().reduce((s,r)=>s+r.a,0);
+ const now=new Date().toISOString();
+ const useId=(!forceNew&&editingId)?editingId:'inv_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+ const idx=list.findIndex(x=>x.id===useId);
+ const rec={
+  id:useId,tpl:curTpl,colors:{...C},logoData:logoData||'',sigData:sig||'',fields,
+  items:[...document.querySelectorAll('.item')].map(e=>({d:e.querySelector('.ds').value,q:e.querySelector('.qt').value,u:e.querySelector('.up').value})),
+  pays:[...document.querySelectorAll('.pay')].map(e=>({k:e.querySelector('.pk').value,n:e.querySelector('.pn').value,v:e.querySelector('.pv').value})),
+  sum,createdAt:idx>=0?list[idx].createdAt:now,updatedAt:now
+ };
+ if(idx>=0)list[idx]=rec;else list.unshift(rec);
+ if(!setSaved(list))return;
+ editingId=rec.id;updateEditNote();
+ toast(idx>=0?'Invoice imesasishwa ('+(fields.cn||fields.no)+')':'Invoice imehifadhiwa ('+(fields.cn||fields.no)+')','fa-solid fa-floppy-disk');
+}
+function loadRec(rec){
+ editingId=rec.id;
+ FIDS.forEach(id=>{if(rec.fields&&id in rec.fields)$(id).value=rec.fields[id]});
+ $('items').innerHTML='';
+ (rec.items&&rec.items.length?rec.items:[{d:'',q:1,u:0}]).forEach(r=>addItem(r.d,r.q,r.u));
+ $('pays').innerHTML='';
+ (rec.pays&&rec.pays.length?rec.pays:[{k:'',n:'',v:''}]).forEach(p=>addPay(p.k,p.n,p.v));
+ logoData=rec.logoData||'';$('lg').value='';$('lgmsg').innerHTML=logoData?'<i class="bx bx-check-circle"></i> Logo iliyohifadhiwa imepakiwa':'';
+ clearCanvas();sigUpload=rec.sigData||'';$('sf').value='';$('sfmsg').innerHTML=sigUpload?'<i class="bx bx-check-circle"></i> Sahihi iliyohifadhiwa imepakiwa':'';
+ selectTpl(T[rec.tpl]?rec.tpl:1,false);
+ if(rec.colors){C={...T[curTpl].def,...rec.colors};applyColors();syncInputs()}
+ updateEditNote();
+}
+function openSaved(id,goPv){
+ const rec=getSaved().find(x=>x.id===id);if(!rec)return;
+ loadRec(rec);
+ if(goPv){build();showView('pv');fit()}else{showView('ed')}
+}
+function dupSaved(id){
+ const list=getSaved(),rec=list.find(x=>x.id===id);if(!rec)return;
+ const now=new Date().toISOString();
+ const copy={...JSON.parse(JSON.stringify(rec)),id:'inv_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),createdAt:now,updatedAt:now};
+ copy.fields.no=(copy.fields.no||'INV')+'-COPY';
+ list.unshift(copy);
+ if(!setSaved(list))return;
+ renderSaved();renderRecent();toast('Nakala ya invoice imetengenezwa','bx bx-copy');
+}
+function delSaved(id){
+ if(!confirm('Je, una uhakika unataka kufuta invoice hii iliyohifadhiwa?'))return;
+ const list=getSaved().filter(x=>x.id!==id);
+ if(!setSaved(list))return;
+ if(editingId===id){editingId=null;updateEditNote()}
+ renderSaved();renderRecent();toast('Invoice imefutwa','bx bx-trash');
+}
+function savedCardHtml(r){
+ const t=T[r.tpl]||T[1],f=r.fields||{},cu=f.cu||'TZS';
+ return`<div class="scard" style="--tc:${t.p}">
+  <div class="si">
+   <div class="st">${esc(f.cn||'Mteja bila jina')}<span class="sno">${esc(f.no||'Bila namba')}</span><span class="stpl">${esc(t.name)}</span></div>
+   <div class="sm">${esc([f.bn,f.sv].filter(Boolean).join(' · ')||'Ankara ya mteja')} · Imehifadhiwa: ${esc(fts(r.updatedAt||r.createdAt))}</div>
+  </div>
+  <div class="sr">
+   <div class="samt">${esc(cu)} ${fmt(r.sum||0)}</div>
+   <div class="sacts">
+    <button class="sec" type="button" onclick="openSaved('${r.id}',false)"><i class="bx bx-edit-alt"></i> Hariri</button>
+    <button class="pri" type="button" onclick="openSaved('${r.id}',true)"><i class="fa-solid fa-eye"></i> Preview</button>
+    <button class="ghost" type="button" onclick="dupSaved('${r.id}')"><i class="bx bx-copy"></i> Nakili</button>
+    <button class="del" type="button" onclick="delSaved('${r.id}')" title="Futa"><i class="bx bx-trash"></i></button>
+   </div>
+  </div>
+ </div>`;
+}
+function renderRecent(){
+ const list=getSaved(),box=$('recentbox');
+ if(!list.length){box.style.display='none';return}
+ box.style.display='block';
+ $('recentlist').innerHTML=list.slice(0,3).map(savedCardHtml).join('');
+}
+function renderSaved(){
+ const q=($('sq').value||'').trim().toLowerCase();
+ let list=getSaved();
+ if(q)list=list.filter(r=>{const f=r.fields||{},t=T[r.tpl]||T[1];return[f.cn,f.no,f.bn,f.sv,t.name].join(' ').toLowerCase().includes(q)});
+ if(!list.length){
+  $('slist').innerHTML=`<div class="card empty"><div class="eico"><i class="bx bx-folder-open"></i></div><b>${q?'Hakuna matokeo yanayolingana.':'Bado hakuna invoice iliyohifadhiwa.'}</b><p>${q?'Jaribu neno lingine la kutafuta.':'Chagua template kutoka Home, jaza taarifa za mteja kisha bofya Hifadhi Invoice.'}</p>${q?'':'<button class="pri" type="button" onclick="showView(\'home\')"><i class="bi bi-grid-1x2-fill"></i> Chagua Template</button>'}</div>`;
+  return;
+ }
+ $('slist').innerHTML=list.map(savedCardHtml).join('');
+}
+$('sq').addEventListener('input',renderSaved);
+
+// ---------- invoice ----------
+function build(){
+ const t=T[curTpl],R=rows(),sum=R.reduce((s,r)=>s+r.a,0),cu=esc($('cu').value||'TZS');
+ const sig=drawn?cv.toDataURL('image/png'):sigUpload,P=pays();
+ $('invoice').className='t'+curTpl;
+ $('invoice').innerHTML=t.build(R,sum,cu,sig,P);
+ applyColors();
+ try{new QRCode($('qrb'),{text:`Invoice ${$('no').value}\n${$('bn').value}\nMteja: ${$('cn').value}\nTotal: ${$('cu').value||'TZS'} ${fmt(sum)}\nDue: ${$('d2').value}`,width:t.qr,height:t.qr,colorDark:C.text})}catch(_){}
+}
+
 function fit(){
  const box=$('pvbox'),inv=$('invoice');
+ if(!box.clientWidth)return;
  const k=Math.min(1,box.clientWidth/794);
  inv.style.transform=`scale(${k})`;
  box.style.height=Math.ceil(inv.offsetHeight*k)+'px';
 }
-addEventListener('resize',()=>{if($('pv').style.display==='block')fit()});
+addEventListener('resize',()=>{if($('pv').classList.contains('active'))fit()});
 
 function preview(){
  if(!$('bn').value.trim()){alert('Andika jina la biashara.');return}
@@ -253,15 +1429,14 @@ function preview(){
  if(!rows().length){alert('Ongeza angalau kipengele kimoja cha bidhaa/huduma.');return}
  if(!$('sn').value.trim()){alert('Andika jina la muhusika aliyesaini.');return}
  build();
- $('ed').style.display='none';$('pv').style.display='block';
- fit();scrollTo(0,0);
+ showView('pv');
 }
-function back(){$('pv').style.display='none';$('ed').style.display='block'}
+function back(){showView('ed')}
 
 async function download(){
- const b=$('dl');b.disabled=true;b.textContent='Inatengeneza...';
+ const b=$('dl');b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Inatengeneza...';
  try{
-  const c=await html2canvas($('invoice'),{scale:2,useCORS:true,backgroundColor:'#fff',onclone:d=>{
+  const c=await html2canvas($('invoice'),{scale:2,useCORS:true,backgroundColor:C.bg||'#fff',onclone:d=>{
    d.getElementById('invoice').style.transform='none';
    const x=d.getElementById('pvbox');x.style.overflow='visible';x.style.height='auto';x.style.border='0';
   }});
@@ -276,10 +1451,81 @@ async function download(){
   }
   pdf.save('Invoice-'+($('no').value||'draft')+'.pdf');
  }catch(e){alert('Imeshindwa kutengeneza PDF. Hakikisha una intaneti kisha jaribu tena.')}
- b.disabled=false;b.textContent='⬇ Download PDF';fit();
+ b.disabled=false;b.innerHTML='<i class="bi bi-file-earmark-pdf-fill"></i> Download PDF';fit();
 }
 
+// ---------- colors & template switcher ----------
+let C={...T[1].def};
+function clearInvVars(){
+ const inv=$('invoice');
+ [...inv.style].forEach(p=>{if(p.startsWith('--c-'))inv.style.removeProperty(p)});
+}
+function applyColors(){
+ const inv=$('invoice'),t=T[curTpl];
+ for(const k in C)inv.style.setProperty('--c-'+k,C[k]);
+ try{localStorage.setItem(t.key,JSON.stringify(C))}catch(_){}
+}
+function syncInputs(){document.querySelectorAll('.cp').forEach(i=>{i.value=C[i.dataset.k]})}
+function setColors(o){C={...T[curTpl].def,...o};applyColors();syncInputs();build();fit()}
+function resetColors(){setColors(T[curTpl].def)}
+function initColors(){
+ const t=T[curTpl];
+ $('cgrid').innerHTML=t.cl.map(([k,lb])=>`<div><label>${lb}</label><input type="color" class="cp" data-k="${k}"></div>`).join('');
+ document.querySelectorAll('.cp').forEach(i=>{
+  i.addEventListener('input',()=>{C[i.dataset.k]=i.value;applyColors()});
+  i.addEventListener('change',()=>{build();fit()});
+ });
+ const pr=$('presets');pr.innerHTML='';
+ for(const n in t.presets){
+  const o={...t.def,...t.presets[n]},b=document.createElement('button');
+  b.type='button';b.title=n;b.setAttribute('aria-label',n);
+  b.style.background=`linear-gradient(135deg,${o[t.pk[0]]} 50%,${o[t.pk[1]]} 50%)`;
+  b.addEventListener('click',()=>setColors(o));pr.appendChild(b);
+ }
+ applyColors();syncInputs();
+}
+function selectTpl(id,rebuild){
+ curTpl=+id;
+ const t=T[curTpl];
+ document.documentElement.style.setProperty('--p',t.p);
+ document.querySelectorAll('.tchip').forEach(el=>el.classList.toggle('active',+el.dataset.id===curTpl));
+ $('edtplname').textContent=curTpl+'. '+t.name;
+ $('eddot').style.background=t.p;
+ C={...t.def};
+ try{const sv=JSON.parse(localStorage.getItem(t.key)||'null');if(sv)C={...t.def,...sv}}catch(_){}
+ try{localStorage.setItem('inv-tpl',String(curTpl))}catch(_){}
+ clearInvVars();
+ initColors();
+ $('invoice').className='t'+curTpl;
+ if(rebuild){build();fit()}
+}
+function pickTpl(id){
+ selectTpl(id,false);
+ if(!editingId)applyDefaults(false,false);
+ showView('ed');
+}
+(function initTemplates(){
+ const g=$('tgrid'),s=$('tstrip');
+ for(const id in T){
+  const t=T[id],sw=Object.values(t.presets).slice(0,5).map(p=>{const o={...t.def,...p};return`<span style="background:linear-gradient(135deg,${o[t.pk[0]]} 50%,${o[t.pk[1]]} 50%)"></span>`}).join('');
+  const c=document.createElement('button');
+  c.type='button';c.className='tcard';c.dataset.id=id;c.style.setProperty('--tc',t.p);
+  c.innerHTML=`<span class="tag">#${id}</span>${t.mini}<div class="nm">${t.name}</div><div class="ds">${t.desc}</div><div class="sws">${sw}</div><div class="use">Tumia Template <i class="bi bi-arrow-right"></i></div>`;
+  c.addEventListener('click',()=>pickTpl(id));g.appendChild(c);
+  const ch=document.createElement('button');
+  ch.type='button';ch.className='tchip';ch.dataset.id=id;
+  ch.innerHTML=`<span class="dot" style="background:${t.p}"></span>${id}. ${t.name}`;
+  ch.addEventListener('click',()=>selectTpl(id,true));s.appendChild(ch);
+ }
+ if(innerWidth<700)$('colors').open=false;
+ let saved=1;try{const x=+localStorage.getItem('inv-tpl');if(T[x])saved=x}catch(_){}
+ selectTpl(saved,false);
+ updateCounts();updateSettingsBadge();renderRecent();
+})();
+
 addItem();addPay();
+loadSettingsForm();
+applyDefaults(false,false);
 </script>
 </body>
 </html>
