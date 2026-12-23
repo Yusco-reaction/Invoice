@@ -50,7 +50,7 @@ button:active:not(:disabled){transform:translateY(0)}
 button:disabled{opacity:.6;cursor:wait}
 .pri{background:var(--p);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--p) 28%,transparent)}
 .sec{background:color-mix(in srgb,var(--p) 10%,#fff);color:var(--p);border:1px solid color-mix(in srgb,var(--p) 22%,transparent)}
-.okbtn{background:#059669;color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.24)}
+.okbtn{background:var(--p);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--p) 28%,transparent)}
 .ghost{background:#fff;color:var(--tx);border:1px solid var(--bd)}
 .del{background:#fee2e2;color:#b91c1c;padding:10px 12px}
 .view{display:none}
@@ -118,6 +118,10 @@ button:disabled{opacity:.6;cursor:wait}
 .m7 .mtbl{border-top:7px solid #0e90d9;background:#f3f5f8}.m7 .mb{margin-top:auto;height:12px;background:#1a3a94;position:relative}.m7 .mb i{position:absolute;right:12px;bottom:2px;width:11px;height:13px;background:#0e90d9;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
 .m8 .mh{height:42px;background:#3f4a8f;position:relative}.m8 .mh i{position:absolute;left:14px;bottom:-6px;width:12px;height:6px;background:#3f4a8f;clip-path:polygon(0 0,100% 0,50% 100%)}
 .m8 .mtbl{margin-top:12px;border-top:7px solid #3f4a8f}.m8 .md{margin:8px 10px 0;width:42px;height:9px;background:#3f4a8f}
+.m9 .mh{height:38px;background:#ea580c;border-radius:0 0 10px 10px;display:flex;justify-content:flex-end;align-items:center;padding:0 10px}.m9 .mh i{width:34px;height:8px;background:#fff;border-radius:2px}
+.m9 .mtbl{border-top:7px solid #fff4ea;margin-top:8px}.m9 .md{margin:auto 10px 10px auto;width:54px;height:12px;border-radius:4px;background:#ea580c}
+.m10 .mh{height:38px;display:flex;border-bottom:2px solid #1e293b}.m10 .mh i{width:62%;background:#fff}.m10 .mh b{flex:1;background:#1e293b}
+.m10 .mtbl{border-top:7px solid #1e293b;margin-top:10px}.m10 .md{margin:auto 10px 10px auto;width:54px;height:2px;background:#1e293b}
 
 /* Editor items & toolbar */
 .edbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;background:#fff;border:1px solid var(--bd);border-radius:14px}
@@ -616,6 +620,92 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 #invoice.t8 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
 #invoice.t8 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
 #invoice.t8 .fo{position:absolute;left:48px;right:48px;bottom:0;border-top:1px solid var(--c-line);padding:15px 0 20px;font-size:9px;color:var(--c-num)}
+
+/* ===== Invoice 9 (Orange) ===== */
+#invoice.t9 .hd{display:flex;justify-content:space-between;gap:24px;min-height:221px;padding:40px 48px 22px;background:var(--c-acc);color:var(--c-ontx);border-radius:0 0 22px 22px}
+#invoice.t9 .lgbox{display:inline-block;background:#fff;border-radius:10px;padding:9px 14px;margin-bottom:10px}
+#invoice.t9 .lgbox img{display:block;max-height:46px;max-width:170px}
+#invoice.t9 .bn{font-size:15px;font-weight:800;margin-bottom:4px}
+#invoice.t9 .hc{font-size:11px;line-height:1.65}
+#invoice.t9 .hr{text-align:right}
+#invoice.t9 .hr .t{font-size:36px;font-weight:800;line-height:1.1}
+#invoice.t9 .hr .no{font-size:13px;font-weight:800;margin-top:6px}
+#invoice.t9 .s2{display:flex;justify-content:space-between;gap:20px;padding:34px 48px 0;align-items:flex-start}
+#invoice.t9 .to{flex:1;min-width:0}
+#invoice.t9 .sh{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c-acc);margin-bottom:12px}
+#invoice.t9 .cn{font-size:15px;font-weight:800;margin-bottom:9px}
+#invoice.t9 .cl{font-size:11px;color:var(--c-muted);line-height:1.75}
+#invoice.t9 .dt{border-collapse:collapse;margin-top:22px}
+#invoice.t9 .dt td{padding:4px 0;font-size:11px}
+#invoice.t9 .dt td:first-child{color:var(--c-muted);padding-right:16px}
+#invoice.t9 .dt td:last-child{font-weight:700}
+#invoice.t9 .qr{width:88px;text-align:center;font-size:8.5px;color:var(--c-num);flex:none}
+#invoice.t9 .qr .bx{display:inline-block;padding:8px;border:1px dashed var(--c-line);border-radius:8px;background:#fff;margin-bottom:5px}
+#invoice.t9 table.it{width:calc(100% - 96px);margin:28px 48px 0;border-collapse:separate;border-spacing:0}
+#invoice.t9 .it th{background:var(--c-soft);color:var(--c-acc);font-size:10px;letter-spacing:.07em;padding:11px 10px;text-align:right}
+#invoice.t9 .it th:first-child{width:34px;text-align:left;border-radius:10px 0 0 10px}
+#invoice.t9 .it th:last-child{border-radius:0 10px 10px 0}
+#invoice.t9 .it th:nth-child(2),#invoice.t9 .it td:nth-child(2){text-align:left}
+#invoice.t9 .it td{padding:13px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t9 .it td:first-child{text-align:left;color:var(--c-num)}
+#invoice.t9 .it td:nth-child(2){font-weight:600}
+#invoice.t9 .it td:nth-child(3),#invoice.t9 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t9 .it td:last-child{font-weight:800}
+#invoice.t9 .rt{width:290px;margin:24px 48px 0 auto}
+#invoice.t9 .sub{display:flex;justify-content:space-between;padding:0 0 16px;font-size:11px}#invoice.t9 .sub span:first-child{color:var(--c-num)}
+#invoice.t9 .due{background:var(--c-acc);color:var(--c-ontx);border-radius:12px;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px}
+#invoice.t9 .due small{font-size:10px;margin-right:4px}#invoice.t9 .due .n{font-size:20px}
+#invoice.t9 .s4{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;padding:28px 48px 140px}
+#invoice.t9 .pm{display:grid;grid-template-columns:84px 1fr;gap:8px;font-size:11px;margin-bottom:8px;line-height:1.4}
+#invoice.t9 .pm .k{color:var(--c-muted)}#invoice.t9 .pm .v b{display:block;font-weight:600}
+#invoice.t9 .thx{font-size:11px;color:var(--c-muted);margin-top:20px}
+#invoice.t9 .sg{width:222px;text-align:center;flex:none}
+#invoice.t9 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t9 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t9 .fo{position:absolute;left:48px;right:48px;bottom:0;border-top:1px solid var(--c-line);padding:15px 0 24px;font-size:9.5px;color:var(--c-num)}
+
+/* ===== Invoice 10 (Navy split) ===== */
+#invoice.t10 .hd{display:flex;min-height:213px}
+#invoice.t10 .hl{width:494px;flex:none;padding:48px 48px 22px;border-bottom:3px solid var(--c-acc)}
+#invoice.t10 .hl img{display:block;max-height:46px;max-width:190px;margin-bottom:12px}
+#invoice.t10 .bn{font-size:15px;font-weight:800;margin-bottom:6px}
+#invoice.t10 .hc{font-size:11px;line-height:1.65;color:var(--c-muted)}
+#invoice.t10 .hr{flex:1;background:var(--c-acc);color:var(--c-ontx);padding:40px 36px 24px;min-width:0}
+#invoice.t10 .hr .t{font-size:31px;font-weight:800;line-height:1.15}
+#invoice.t10 .hr .no{font-size:13px;font-weight:800;margin:4px 0 18px;opacity:.9}
+#invoice.t10 .dt{border-collapse:collapse}
+#invoice.t10 .dt td{padding:4px 0;font-size:11.5px;vertical-align:top}
+#invoice.t10 .dt td:first-child{width:104px;opacity:.8}
+#invoice.t10 .dt td:last-child{font-weight:800}
+#invoice.t10 .s2{display:flex;justify-content:space-between;gap:20px;padding:28px 48px 0;align-items:flex-start}
+#invoice.t10 .sh{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c-acc);margin-bottom:12px}
+#invoice.t10 .cn{font-size:15px;font-weight:800;margin-bottom:9px}
+#invoice.t10 .cl{font-size:11px;color:var(--c-muted);line-height:1.75}
+#invoice.t10 .qr{width:88px;text-align:center;font-size:8.5px;color:var(--c-num);flex:none}
+#invoice.t10 .qr .bx{display:inline-block;padding:8px;border:1px dashed var(--c-line);border-radius:8px;background:#fff;margin-bottom:5px}
+#invoice.t10 table.it{width:calc(100% - 96px);margin:28px 48px 0;border-collapse:separate;border-spacing:0}
+#invoice.t10 .it th{background:var(--c-acc);color:var(--c-ontx);font-size:10px;letter-spacing:.07em;padding:11px 10px;text-align:right;border-left:1px solid rgba(255,255,255,.25)}
+#invoice.t10 .it th:first-child{width:34px;text-align:center;border-left:0;border-top-left-radius:5px}
+#invoice.t10 .it th:last-child{border-top-right-radius:5px}
+#invoice.t10 .it th:nth-child(2),#invoice.t10 .it td:nth-child(2){text-align:left}
+#invoice.t10 .it td{padding:13px 10px;border-bottom:1px solid var(--c-line);text-align:right}
+#invoice.t10 .it tbody tr:nth-child(even){background:var(--c-zebra)}
+#invoice.t10 .it td:first-child{text-align:center;color:var(--c-num)}
+#invoice.t10 .it td:nth-child(2){font-weight:600}
+#invoice.t10 .it td:nth-child(3),#invoice.t10 .it td:nth-child(4){color:var(--c-num)}
+#invoice.t10 .it td:last-child{font-weight:800}
+#invoice.t10 .rt{width:290px;margin:24px 48px 0 auto}
+#invoice.t10 .sub{display:flex;justify-content:space-between;padding:0 0 16px;font-size:11px;border-bottom:2px solid var(--c-acc)}#invoice.t10 .sub span:first-child{color:var(--c-num)}
+#invoice.t10 .due{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;padding-top:14px;letter-spacing:.03em}
+#invoice.t10 .due small{font-size:10px;margin-right:4px}#invoice.t10 .due .n{font-size:21px}
+#invoice.t10 .s4{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;padding:30px 48px 140px}
+#invoice.t10 .pm{display:grid;grid-template-columns:84px 1fr;gap:8px;font-size:11px;margin-bottom:8px;line-height:1.4}
+#invoice.t10 .pm .k{color:var(--c-muted)}#invoice.t10 .pm .v b{display:block;font-weight:600}
+#invoice.t10 .thx{font-size:11px;color:var(--c-muted);margin-top:20px}
+#invoice.t10 .sg{width:222px;text-align:center;flex:none}
+#invoice.t10 .sg img{max-height:64px;max-width:100%;display:block;margin:0 auto 6px}
+#invoice.t10 .sg .ln{border-top:1px solid var(--c-muted);padding-top:9px;font-size:11px;color:var(--c-muted)}
+#invoice.t10 .fo{position:absolute;left:48px;right:48px;bottom:0;border-top:1px solid var(--c-line);padding:15px 0 24px;font-size:9.5px;color:var(--c-num)}
 </style>
 </head>
 <body>
@@ -653,7 +743,7 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 <button class="obtn mob-hide" type="button" onclick="showView('settings')"><i class="fa-solid fa-sliders"></i> Settings</button>
 </div>
 <div class="hmeta">
-<span><i class="bi bi-layers-fill"></i> Templates 8 za kisasa</span>
+<span><i class="bi bi-layers-fill"></i> Templates 10 za kisasa</span>
 <span><i class="bi bi-qr-code"></i> QR Code &amp; Sahihi</span>
 <span><i class="bi bi-palette2"></i> Rangi zinazobadilika</span>
 <span><i class="bx bx-check-shield"></i> Hifadhi wateja wako</span>
@@ -856,7 +946,7 @@ footer.appft{text-align:center;color:var(--mu);font-size:12px;padding:12px 14px 
 
 </div>
 <div id="toast"></div>
-<footer class="appft">Invoice Generator · Templates 8 za kitaalamu · Data zote zinahifadhiwa kwenye kifaa chako</footer>
+<footer class="appft">Invoice Generator · Templates 10 za kitaalamu · Data zote zinahifadhiwa kwenye kifaa chako</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -1120,6 +1210,58 @@ const T={
    <div class="s4"><div class="pc">${P.length?`<div class="sh">Payment details</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}</div>
     <div class="tc"><div class="sh">Terms &amp; notes</div><div class="tx">${esc($('tc').value)}</div>
      <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div></div>
+   <div class="fo">${esc(foot)}</div>`;
+  }
+ },
+ 9:{
+  name:'Sunrise Orange',desc:'Header ya mviringo yenye rangi ya machungwa',p:'#ea580c',key:'inv9-colors',pk:['acc','soft'],qr:60,
+  mini:'<div class="mini m9"><div class="mh"><i></i></div><div class="ml s" style="margin-top:8px"></div><div class="mtbl"></div><div class="md"></div></div>',
+  def:{acc:'#ea580c',ontx:'#ffffff',soft:'#fff4ea',text:'#1c1c22',muted:'#6b7280',num:'#7f8aa3',line:'#e9ebf0',bg:'#ffffff'},
+  presets:{'Orange':{acc:'#ea580c',ontx:'#ffffff',soft:'#fff4ea',text:'#1c1c22',muted:'#6b7280',num:'#7f8aa3',line:'#e9ebf0',bg:'#ffffff'},'Blue':{acc:'#2563eb',soft:'#eef4ff'},'Green':{acc:'#15803d',soft:'#eefbf2'},'Red':{acc:'#dc2626',soft:'#fef0f0'},'Purple':{acc:'#6d28d9',soft:'#f3efff'},'Teal':{acc:'#0f766e',soft:'#edfaf8'},'Black':{acc:'#1f2937',soft:'#f1f2f4'}},
+  cl:[['acc','Rangi kuu (header, TOTAL DUE)'],['ontx','Maandishi juu ya rangi kuu'],['soft','Kichwa cha jedwali'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya namba'],['line','Mistari'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const ln=v=>v?`<div>${esc(v)}</div>`:'';
+   const dr=(k,v)=>v?`<tr><td>${k}</td><td>${esc(v)}</td></tr>`:'';
+   const foot=$('ft').value.trim()||[$('bn').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
+   return`
+   <div class="hd"><div>${logoData?`<div class="lgbox"><img src="${logoData}"></div>`:''}<div class="bn">${esc($('bn').value)}</div>
+     <div class="hc">${ln($('ba').value)}${ln($('bp').value)}${ln($('be').value)}${ln($('bw').value)}</div></div>
+    <div class="hr"><div class="t">Invoice</div><div class="no">No. ${esc($('no').value)}</div></div></div>
+   <div class="s2">
+    <div class="to"><div class="sh">Bill to</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${ln($('ca').value)}${ln($('ce').value)}${ln($('cp').value)}</div></div>
+    <table class="dt">${dr('Issue date',fdate($('d1').value))}${dr('Due date',fdate($('d2').value))}${dr('Service',$('sv').value)}</table>
+    <div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="rt"><div class="sub"><span>Subtotal</span><span>${fmt(sum)}</span></div><div class="due"><span>TOTAL DUE</span><span><small>${cu}</small><span class="n">${fmt(sum)}</span></span></div></div>
+   <div class="s4"><div>${P.length?`<div class="sh">Payment details</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}<div class="thx">${esc($('th').value)}</div></div>
+    <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
+   <div class="fo">${esc(foot)}</div>`;
+  }
+ },
+ 10:{
+  name:'Navy Split',desc:'Header iliyogawanyika ya kiofisi',p:'#1e293b',key:'inv10-colors',pk:['acc','zebra'],qr:60,
+  mini:'<div class="mini m10"><div class="mh"><i></i><b></b></div><div class="ml s" style="margin-top:8px"></div><div class="mtbl"></div><div class="md"></div></div>',
+  def:{acc:'#1e293b',ontx:'#ffffff',zebra:'#f8f9fb',text:'#111827',muted:'#6b7280',num:'#7f8aa3',line:'#e9ebf0',bg:'#ffffff'},
+  presets:{'Navy':{acc:'#1e293b',ontx:'#ffffff',zebra:'#f8f9fb',text:'#111827',muted:'#6b7280',num:'#7f8aa3',line:'#e9ebf0',bg:'#ffffff'},'Blue':{acc:'#1d4ed8',zebra:'#f5f8ff'},'Green':{acc:'#166534',zebra:'#f5fbf7'},'Red':{acc:'#991b1b',zebra:'#fdf6f6'},'Purple':{acc:'#5b21b6',zebra:'#f8f6ff'},'Teal':{acc:'#115e59',zebra:'#f4fbfa'},'Orange':{acc:'#c2410c',zebra:'#fff9f4'}},
+  cl:[['acc','Rangi kuu (header, jedwali)'],['ontx','Maandishi juu ya rangi kuu'],['zebra','Mstari wa pili wa jedwali'],['text','Maandishi makuu'],['muted','Maandishi ya pili'],['num','Rangi ya namba'],['line','Mistari'],['bg','Mandharinyuma ya karatasi']],
+  build:(R,sum,cu,sig,P)=>{
+   const ln=v=>v?`<div>${esc(v)}</div>`:'';
+   const dr=(k,v)=>v?`<tr><td>${k}</td><td>${esc(v)}</td></tr>`:'';
+   const foot=$('ft').value.trim()||[$('bn').value,$('bp').value,$('be').value,$('bw').value].filter(Boolean).join(' · ');
+   return`
+   <div class="hd"><div class="hl">${logoData?`<img src="${logoData}">`:''}<div class="bn">${esc($('bn').value)}</div>
+     <div class="hc">${ln($('ba').value)}${ln($('bp').value)}${ln($('be').value)}${ln($('bw').value)}</div></div>
+    <div class="hr"><div class="t">Invoice</div><div class="no">No. ${esc($('no').value)}</div>
+     <table class="dt">${dr('Issue date',fdate($('d1').value))}${dr('Due date',fdate($('d2').value))}${dr('Service',$('sv').value)}</table></div></div>
+   <div class="s2">
+    <div><div class="sh">Bill to</div><div class="cn">${esc($('cn').value)}</div><div class="cl">${ln($('ca').value)}${ln($('ce').value)}${ln($('cp').value)}</div></div>
+    <div class="qr"><div class="bx" id="qrb"></div><br>Scan to verify</div></div>
+   <table class="it"><thead><tr><th>#</th><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${fmt(r.q)}</td><td>${fmt(r.u)}</td><td>${fmt(r.a)}</td></tr>`).join('')}</tbody></table>
+   <div class="rt"><div class="sub"><span>Subtotal</span><span>${fmt(sum)}</span></div><div class="due"><span>TOTAL DUE</span><span><small>${cu}</small><span class="n">${fmt(sum)}</span></span></div></div>
+   <div class="s4"><div>${P.length?`<div class="sh">Payment details</div>${P.map(p=>`<div class="pm"><span class="k">${esc(p.k)}</span><span class="v">${p.n?`<b>${esc(p.n)}</b>`:''}${esc(p.v)}</span></div>`).join('')}`:''}<div class="thx">${esc($('th').value)}</div></div>
+    <div class="sg">${sig?`<img src="${sig}">`:'<div style="height:64px"></div>'}<div class="ln">${esc($('sn').value)}</div></div></div>
    <div class="fo">${esc(foot)}</div>`;
   }
  }
